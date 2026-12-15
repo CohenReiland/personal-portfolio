@@ -1,16 +1,8 @@
 "use client";
 
-import {
-  House,
-  UserRound,
-  CodeXml,
-  FolderGit2,
-  Mail,
-  SunMedium,
-  MoonStar,
-} from "lucide-react";
-import { useTheme } from "@/components/ThemeProvider";
+import { House, UserRound, CodeXml, FolderGit2, Mail } from "lucide-react";
 import { useState, useEffect } from "react";
+import ThemeButton from "./ThemeButton";
 
 const navItems = [
   { id: "home", label: "Home", icon: House },
@@ -21,7 +13,6 @@ const navItems = [
 ];
 
 export default function Navbar() {
-  const { theme, toggleTheme } = useTheme();
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("home");
@@ -89,19 +80,7 @@ export default function Navbar() {
           })}
         </nav>
 
-        <button
-          onClick={toggleTheme}
-          className="flex size-11 cursor-pointer items-center justify-center rounded-full border border-border bg-surface text-foreground transition-colors hover:bg-border"
-          title={
-            theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"
-          }
-        >
-          {theme === "dark" ? (
-            <SunMedium size={18} strokeWidth={1.5} />
-          ) : (
-            <MoonStar size={18} strokeWidth={1.5} />
-          )}
-        </button>
+        <ThemeButton />
       </aside>
 
       {/* Mobile Section */}
@@ -138,22 +117,7 @@ export default function Navbar() {
                 ></span>
               </div>
             </button>
-            {/* Theme Toggle Button */}
-            <button
-              onClick={toggleTheme}
-              className="p-2 rounded-full bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors"
-            >
-              <span className="text-lg">
-                {theme === "dark" ? (
-                  <SunMedium size={18} />
-                ) : (
-                  <MoonStar
-                    size={18}
-                    className="text-gray-500 dark:text-gray-400"
-                  />
-                )}
-              </span>
-            </button>
+            <ThemeButton />
           </div>
         </div>
       </div>
