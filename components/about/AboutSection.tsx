@@ -7,21 +7,25 @@ type AboutSectionProps = {
 
 export default function AboutSection({ runningStats }: AboutSectionProps) {
   return (
-    <section id="about" className="relative px-6 pt-24 pb-60 bg-background">
-      <div className="max-w-4xl mx-auto">
-        <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-12 text-center">
-          About Me
-        </h2>
-
-        <div className="mt-12 text-center">
-          <p className="text-lg text-body max-w-3xl mx-auto">
-            I&apos;m a Computer Science sophomore at NDSU with a passion for
-            software engineering and AI. I enjoy building projects that
-            challenge my problem-solving skills and continuously learning new
-            technologies.
+    <section id="about" className="border-b border-border bg-background">
+      <div className="mx-auto grid max-w-280 items-start gap-16 px-6 py-30 md:px-12 lg:grid-cols-2 xl:px-16">
+        <div className="flex flex-col gap-5 text-[17px] leading-[1.7] text-body">
+          <h2 className="text-[40px] font-semibold leading-[1.1] tracking-tight text-foreground">
+            About
+          </h2>
+          <p>
+            I&apos;m a Computer Science senior at North Dakota State University,
+            minoring in artificial intelligence. I strive to be a backend
+            developer and have made strides as a software engineering intern
+            with NDDOT.
           </p>
-          <AboutRunStats stats={runningStats} />
+          <p>
+            Outside of code I&apos;m a runner. I finished my first marathon in
+            2026, and the numbers here update daily from my Garmin.
+          </p>
         </div>
+
+        <AboutRunStats stats={runningStats} />
       </div>
     </section>
   );
