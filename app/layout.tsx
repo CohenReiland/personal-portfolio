@@ -15,7 +15,8 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Cohen Reiland | Portfolio",
-  description: "Cohen Reiland's personal portfolio website built with Next.js and Tailwind CSS.",
+  description:
+    "Cohen Reiland's personal portfolio website built with Next.js and Tailwind CSS.",
 };
 
 export default function RootLayout({

@@ -15,7 +15,7 @@ A modern, responsive portfolio website built with Next.js and React, featuring d
 
 [![Live Website](public/website-thumbnail.png)](https://cohen-reiland.vercel.app/)
 
-*Click the image above to go to the website*
+_Click the image above to go to the website_
 
 ## Tech Stack
 
@@ -30,6 +30,7 @@ A modern, responsive portfolio website built with Next.js and React, featuring d
 ## Getting Started
 
 ### Prerequisites
+
 - Node.js 20.9.0 or higher
 - npm, yarn, pnpm, or bun
 - Strava API credentials (optional for running stats)
@@ -38,19 +39,25 @@ A modern, responsive portfolio website built with Next.js and React, featuring d
 
 1. Clone the repository
 2. Install dependencies:
+
 ```bash
 npm install
 ```
+
 3. Create a `.env.local` file for Strava integration (optional):
+
 ```env
 STRAVA_CLIENT_ID=your_client_id
 STRAVA_CLIENT_SECRET=your_client_secret
 STRAVA_REFRESH_TOKEN=your_refresh_token
 ```
+
 4. Run the development server:
+
 ```bash
 npm run dev
 ```
+
 5. Open [http://localhost:3000](http://localhost:3000) in your browser
 
 ### Build for Production
@@ -63,6 +70,7 @@ npm start
 ## Usage
 
 Navigate through sections with smooth scrolling:
+
 - **Hero**: Introduction with animated smartwatch component
 - **About**: Personal background with live Strava running statistics
 - **Skills**: Programming languages, frameworks, and current learning
