@@ -1,6 +1,3 @@
-"use client";
-
-import { useEffect, useState } from "react";
 import { MapPin } from "lucide-react";
 import Watch from "./watch/Watch";
 import type { RunningStats } from "@/services/garmin";
@@ -10,17 +7,6 @@ type HomeSectionProps = {
 };
 
 export default function HomeSection({ runningStats }: HomeSectionProps) {
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
   return (
     <section
       id="home"
@@ -50,11 +36,16 @@ export default function HomeSection({ runningStats }: HomeSectionProps) {
         </div>
       </div>
 
-      {!scrolled && (
-        <div className="absolute bottom-10 text-4xl font-bold animate-bounce text-muted">
-          ↓
-        </div>
-      )}
+      <a
+        href="#about"
+        aria-label="Scroll to About"
+        className="absolute bottom-7 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2.5 text-muted transition-colors hover:text-foreground md:flex"
+      >
+        <span className="font-mono text-[11px] uppercase tracking-[0.18em]">
+          Scroll
+        </span>
+        <span className="h-8 w-px bg-linear-to-b from-current to-transparent" />
+      </a>
     </section>
   );
 }
