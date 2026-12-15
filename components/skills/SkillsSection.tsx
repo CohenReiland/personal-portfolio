@@ -73,12 +73,9 @@ const cards = [
 
 export default function SkillsSection() {
   return (
-    <section
-      id="skills"
-      className="relative px-6 pt-24 pb-60 bg-stone-100 dark:bg-zinc-800"
-    >
+    <section id="skills" className="relative px-6 pt-24 pb-60 bg-background">
       <div className="max-w-5xl mx-auto w-full">
-        <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4 text-center">
+        <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4 text-center">
           Skills
         </h2>
 
@@ -93,8 +90,6 @@ export default function SkillsSection() {
           ))}
         </div>
       </div>
-
-      <div className="absolute bottom-0 left-0 w-full h-32 pointer-events-none bg-gradient-to-b from-transparent to-stone-200 dark:to-zinc-900" />
     </section>
   );
 }

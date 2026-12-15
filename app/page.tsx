@@ -28,13 +28,13 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-stone-100 dark:bg-zinc-900 transition-colors pt-16 md:pt-0 md:pl-24">
+    <div className="min-h-screen bg-background transition-colors pt-16 md:pt-0 md:pl-24">
       <Navbar />
 
       {/* Main Section With Information */}
       <section
         id="home"
-        className="relative min-h-screen flex items-center justify-center px-6 bg-stone-100 dark:bg-zinc-800"
+        className="relative min-h-screen flex items-center justify-center px-6 bg-background"
       >
         <div className="max-w-6xl mx-auto w-full grid md:grid-cols-2 gap-12 items-center">
           {/* Watch Half */}
@@ -43,44 +43,39 @@ export default function Home() {
           </div>
           {/* Personal Half */}
           <div className="text-center md:text-left">
-            <h1 className="text-5xl md:text-6xl font-bold text-gray-900 dark:text-white mb-4">
-              Cohen{" "}
-              <span className="text-blue-600 dark:text-blue-400">Reiland</span>
+            <h1 className="text-5xl md:text-6xl font-bold text-foreground mb-4">
+              Cohen <span className="text-accent">Reiland</span>
             </h1>
-            <p className="text-xl text-gray-600 dark:text-gray-300 mb-6 text-center md:text-left">
+            <p className="text-xl text-body mb-6 text-center md:text-left">
               Computer Science Sophomore @ NDSU | Software Engineer
             </p>
-            <p className="text-lg text-gray-500 dark:text-gray-400 mb-6 text-center md:text-left">
+            <p className="text-lg text-muted mb-6 text-center md:text-left">
               Motivated computer science student with a strong interest in
               software engineering and artificial intelligence.
             </p>
-            <div className="mt-6 flex items-center justify-center md:justify-start gap-2 text-gray-500 dark:text-gray-400">
-              <MapPin size={18} className="text-gray-500 dark:text-gray-400" />
+            <div className="mt-6 flex items-center justify-center md:justify-start gap-2 text-muted">
+              <MapPin size={18} className="text-muted" />
               <span>Alexandria, MN</span>
             </div>
           </div>
         </div>
 
-        <div className="absolute bottom-0 left-0 w-full h-32 pointer-events-none bg-gradient-to-b from-transparent to-stone-200 dark:to-zinc-900" />
         {!scrolled && (
-          <div className="absolute bottom-10 text-4xl font-bold animate-bounce text-zinc-500/80 dark:text-zinc-400/80">
+          <div className="absolute bottom-10 text-4xl font-bold animate-bounce text-muted">
             ↓
           </div>
         )}
       </section>
 
       {/* About Section */}
-      <section
-        id="about"
-        className="relative px-6 pt-24 pb-60 bg-stone-200 dark:bg-zinc-900"
-      >
+      <section id="about" className="relative px-6 pt-24 pb-60 bg-background">
         <div className="max-w-4xl mx-auto">
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-12 text-center">
+          <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-12 text-center">
             About Me
           </h2>
 
           <div className="mt-12 text-center">
-            <p className="text-lg text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
+            <p className="text-lg text-body max-w-3xl mx-auto">
               I&apos;m a Computer Science sophomore at NDSU with a passion for
               software engineering and AI. I enjoy building projects that
               challenge my problem-solving skills and continuously learning new
@@ -89,7 +84,6 @@ export default function Home() {
             <AboutRunStats />
           </div>
         </div>
-        <div className="absolute bottom-0 left-0 w-full h-32 pointer-events-none bg-gradient-to-b from-transparent to-stone-100 dark:to-zinc-800" />
       </section>
 
       {/* Skills Section */}
@@ -98,20 +92,20 @@ export default function Home() {
       {/* Projects Section */}
       <section
         id="projects"
-        className="relative px-6 pt-24 pb-60 bg-stone-200 dark:bg-zinc-900"
+        className="relative px-6 pt-24 pb-60 bg-background"
       >
         <div className="max-w-4xl mx-auto w-full">
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-12 text-center">
+          <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-12 text-center">
             Projects
           </h2>
           <div className="grid md:grid-cols-2 gap-8">
             {/* Project 1 */}
-            <div className="bg-gray-50 dark:bg-zinc-800 p-6 rounded-lg overflow-hidden">
+            <div className="bg-surface p-6 rounded-lg overflow-hidden">
               <a
                 href="https://github.com/CohenReiland/Fargo-Spa-Wellness-Application"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-sm font-medium text-blue-600 dark:text-blue-400 hover:underline"
+                className="text-sm font-medium text-accent hover:underline"
               >
                 <img
                   src="/fargo-spa.png"
@@ -121,10 +115,10 @@ export default function Home() {
               </a>
 
               <div className="p-5">
-                <h3 className="text-xl font-semibold text-gray-900 dark:text-white">
+                <h3 className="text-xl font-semibold text-foreground">
                   Fargo Spa & Wellness Application
                 </h3>
-                <p className="text-sm text-gray-600 dark:text-gray-400 mt-1 mb-3">
+                <p className="text-sm text-body mt-1 mb-3">
                   Team-built web app enabling appointment booking and role-based
                   management.
                 </p>
@@ -142,12 +136,12 @@ export default function Home() {
               </div>
             </div>
             {/* Project 2 */}
-            <div className="bg-gray-50 dark:bg-zinc-800 p-6 rounded-lg overflow-hidden">
+            <div className="bg-surface p-6 rounded-lg overflow-hidden">
               <a
                 href="https://github.com/CohenReiland/Online-Store-Management-System"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-sm font-medium text-blue-600 dark:text-blue-400 hover:underline"
+                className="text-sm font-medium text-accent hover:underline"
               >
                 <img
                   src="/online-store.png"
@@ -157,10 +151,10 @@ export default function Home() {
               </a>
 
               <div className="p-5">
-                <h3 className="text-xl font-semibold text-gray-900 dark:text-white">
+                <h3 className="text-xl font-semibold text-foreground">
                   Online Store Management System
                 </h3>
-                <p className="text-sm text-gray-600 dark:text-gray-400 mt-1 mb-3">
+                <p className="text-sm text-body mt-1 mb-3">
                   Database-driven system for inventory, orders, and business
                   reporting.
                 </p>
@@ -179,20 +173,16 @@ export default function Home() {
             </div>
           </div>
         </div>
-        <div className="absolute bottom-0 left-0 w-full h-32 pointer-events-none bg-gradient-to-b from-transparent to-stone-100 dark:to-zinc-800" />
       </section>
 
       {/* Contact Section */}
-      <section
-        id="contact"
-        className="relative px-6 pt-24 pb-60 bg-stone-100 dark:bg-zinc-800"
-      >
+      <section id="contact" className="relative px-6 pt-24 pb-60 bg-background">
         <div className="max-w-4xl mx-auto w-full text-center">
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-12">
+          <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-12">
             Contact Me
           </h2>
 
-          <p className="text-xl text-gray-600 dark:text-gray-300 mb-12 max-w-2xl mx-auto">
+          <p className="text-xl text-body mb-12 max-w-2xl mx-auto">
             I&apos;m always excited to learn, grow, and contribute. Whether you
             want to discuss a project, collaborate on something new, or just
             connect, feel free to reach out!
@@ -202,7 +192,7 @@ export default function Home() {
             {/* Email Button */}
             <button
               onClick={handleEmailClick}
-              className="flex items-center gap-3 px-6 py-3 bg-white dark:bg-zinc-900 text-gray-900 dark:text-white rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors w-full sm:w-auto justify-center"
+              className="flex items-center gap-3 px-6 py-3 bg-surface text-foreground rounded-lg hover:bg-border transition-colors w-full sm:w-auto justify-center"
             >
               {copied ? <Check size={22} /> : <Mail size={22} />}
               <span>{copied ? "Email Copied" : "Email"}</span>
@@ -213,7 +203,7 @@ export default function Home() {
               href="https://github.com/CohenReiland"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-3 px-6 py-3 bg-white dark:bg-zinc-900 text-gray-900 dark:text-white rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors w-full sm:w-auto justify-center"
+              className="flex items-center gap-3 px-6 py-3 bg-surface text-foreground rounded-lg hover:bg-border transition-colors w-full sm:w-auto justify-center"
             >
               <Github size={22} />
               <span className="font-medium">GitHub</span>
@@ -224,17 +214,16 @@ export default function Home() {
               href="https://www.linkedin.com/in/cohen-reiland"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-3 px-6 py-3 bg-white dark:bg-zinc-900 text-gray-900 dark:text-white rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors w-full sm:w-auto justify-center"
+              className="flex items-center gap-3 px-6 py-3 bg-surface text-foreground rounded-lg hover:bg-border transition-colors w-full sm:w-auto justify-center"
             >
               <Linkedin size={22} />
               <span className="font-medium">LinkedIn</span>
             </a>
           </div>
         </div>
-        <div className="absolute bottom-0 left-0 w-full h-32 pointer-events-none bg-gradient-to-b from-transparent to-stone-100 dark:to-zinc-900" />
       </section>
 
-      <div className="mt-16 text-gray-500 dark:text-gray-400">
+      <div className="mt-16 text-muted">
         <p>
           © {new Date().getFullYear()} Cohen Reiland. Built with Next.js and
           Tailwind CSS.
