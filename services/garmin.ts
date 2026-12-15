@@ -17,6 +17,12 @@ export type RunTotals = {
   seconds: number;
 };
 
+export type RunningStats = {
+  year: number;
+  thisYear: RunTotals;
+  lifetime: RunTotals;
+};
+
 // Use the api key to get a token to access the Garmin API.
 async function getAccessToken() {
   const response = await fetch(
@@ -90,7 +96,7 @@ function addUpRuns(runs: GarminRun[]): RunTotals {
 
 // Totals for this year and all time. Requests at most once a day.
 export const getRunningStats = unstable_cache(
-  async () => {
+  async (): Promise<RunningStats> => {
     const runs = await getRuns();
     const year = new Date().getFullYear();
     const runsThisYear = runs.filter((run) =>

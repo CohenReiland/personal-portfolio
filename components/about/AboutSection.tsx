@@ -1,6 +1,11 @@
 import AboutRunStats from "./AboutRunStats";
+import type { RunningStats } from "@/services/garmin";
 
-export default function AboutSection() {
+type AboutSectionProps = {
+  runningStats: RunningStats | null;
+};
+
+export default function AboutSection({ runningStats }: AboutSectionProps) {
   return (
     <section id="about" className="relative px-6 pt-24 pb-60 bg-background">
       <div className="max-w-4xl mx-auto">
@@ -15,7 +20,7 @@ export default function AboutSection() {
             challenge my problem-solving skills and continuously learning new
             technologies.
           </p>
-          <AboutRunStats />
+          <AboutRunStats stats={runningStats} />
         </div>
       </div>
     </section>

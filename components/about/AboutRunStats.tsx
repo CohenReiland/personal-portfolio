@@ -1,42 +1,27 @@
-"use client";
+import type { RunningStats } from "@/services/garmin";
 
-import { useEffect, useState } from "react";
-
-type ytdRunStats = {
-  count: number;
-  distance: number;
-  elapsedTime: number;
+type AboutRunStatsProps = {
+  stats: RunningStats | null;
 };
 
-export default function AboutRunStats() {
-  const [stats, setStats] = useState<ytdRunStats | null>(null);
-  const currentYear = new Date().getFullYear();
-
-  useEffect(() => {
-    fetch("/api/strava/stats")
-      .then((res) => res.json())
-      .then((data) => {
-        setStats(data.ytd);
-      })
-      .catch(() => {});
-  }, []);
-
+export default function AboutRunStats({ stats }: AboutRunStatsProps) {
   if (!stats) {
-    return null;
+    return <p className="mt-8 text-sm text-muted">Running stats unavailable</p>;
   }
 
-  const miles = (stats.distance / 1609.34).toFixed(2);
-  const hours = (stats.elapsedTime / 3600).toFixed(1);
+  const { runs, miles, seconds } = stats.thisYear;
+  const hours = seconds / 3600;
 
   return (
-    <div className="mt-8 flex flex-col items-center text-sm text-gray-500 dark:text-gray-400">
-      <span className="text-[13px] tracking-widest text-gray-500 dark:text-gray-300 mb-3">
-        {currentYear} Running Stats
+    <div className="mt-8 flex flex-col items-center text-sm text-muted">
+      <span className="text-[13px] tracking-widest">
+        {stats.year} Running Stats
       </span>
+      <span className="mt-1 mb-3 text-xs">Garmin Forerunner 165</span>
       <div className="flex gap-10">
-        <Stat label="Runs" value={stats.count.toString()} />
-        <Stat label="Distance" value={`${miles} mi`} />
-        <Stat label="Time" value={`${hours} hrs`} />
+        <Stat label="Runs" value={runs.toString()} />
+        <Stat label="Distance" value={`${miles.toFixed(2)} mi`} />
+        <Stat label="Time" value={`${hours.toFixed(1)} hrs`} />
       </div>
     </div>
   );
@@ -45,9 +30,7 @@ export default function AboutRunStats() {
 function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex flex-col items-center">
-      <span className="text-base font-medium text-gray-700 dark:text-gray-300">
-        {value}
-      </span>
+      <span className="text-base font-medium text-body">{value}</span>
       <span className="text-[10px] uppercase tracking-wide">{label}</span>
     </div>
   );

@@ -5,13 +5,23 @@ import SkillsSection from "@/components/skills/SkillsSection";
 import ProjectsSection from "@/components/projects/ProjectsSection";
 import ContactSection from "@/components/contact/ContactSection";
 import Footer from "@/components/footer/Footer";
+import { getRunningStats } from "@/services/garmin";
 
-export default function Home() {
+// Rebuild the page at most once an hour
+export const revalidate = 3600;
+
+export default async function Home() {
+  // If Garmin stats fail then show the missing data message
+  const runningStats = await getRunningStats().catch((error) => {
+    console.error(error);
+    return null;
+  });
+
   return (
     <div className="min-h-screen bg-background transition-colors pt-16 md:pt-0 md:pl-24">
       <Navbar />
-      <HomeSection />
-      <AboutSection />
+      <HomeSection runningStats={runningStats} />
+      <AboutSection runningStats={runningStats} />
       <SkillsSection />
       <ProjectsSection />
       <ContactSection />

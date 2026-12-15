@@ -3,8 +3,13 @@
 import { useEffect, useState } from "react";
 import { MapPin } from "lucide-react";
 import HeroWatch from "./watch/HeroWatch";
+import type { RunningStats } from "@/services/garmin";
 
-export default function HomeSection() {
+type HomeSectionProps = {
+  runningStats: RunningStats | null;
+};
+
+export default function HomeSection({ runningStats }: HomeSectionProps) {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -24,7 +29,7 @@ export default function HomeSection() {
       <div className="max-w-6xl mx-auto w-full grid md:grid-cols-2 gap-12 items-center">
         {/* Watch Half */}
         <div className="flex justify-center md:justify-end mb-4 md:mb-0">
-          <HeroWatch imageSrc="/profile.jpg" />
+          <HeroWatch imageSrc="/profile.jpg" runningStats={runningStats} />
         </div>
         {/* Personal Half */}
         <div className="text-center md:text-left">

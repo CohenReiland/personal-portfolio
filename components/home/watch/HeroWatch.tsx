@@ -3,15 +3,20 @@ import { useState } from "react";
 import ProfileScreen from "./ProfileScreen";
 import GraduationScreen from "./GraduationScreen";
 import StatsScreen from "./StatsScreen";
+import type { RunningStats } from "@/services/garmin";
 
 const screens = [
   {
     id: "profile",
-    component: (props: HeroWatchProps) => <ProfileScreen {...props} />,
+    component: ({ imageSrc }: HeroWatchProps) => (
+      <ProfileScreen imageSrc={imageSrc} />
+    ),
   },
   {
     id: "stats",
-    component: () => <StatsScreen />,
+    component: ({ runningStats }: HeroWatchProps) => (
+      <StatsScreen stats={runningStats} />
+    ),
   },
   {
     id: "graduation",
@@ -20,9 +25,10 @@ const screens = [
 ];
 type HeroWatchProps = {
   imageSrc: string;
+  runningStats: RunningStats | null;
 };
 
-export default function HeroWatch({ imageSrc }: HeroWatchProps) {
+export default function HeroWatch({ imageSrc, runningStats }: HeroWatchProps) {
   const [screenIndex, setScreenIndex] = useState(0);
   const [direction, setDirection] = useState<1 | -1>(1);
   const totalScreens = screens.length;
@@ -114,7 +120,7 @@ export default function HeroWatch({ imageSrc }: HeroWatchProps) {
                 }}
                 className="absolute inset-0"
               >
-                {screens[screenIndex].component({ imageSrc })}
+                {screens[screenIndex].component({ imageSrc, runningStats })}
               </motion.div>
             </AnimatePresence>
             <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent" />
