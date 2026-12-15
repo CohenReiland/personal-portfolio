@@ -23,7 +23,7 @@ export default function StatsScreen({ stats }: StatsScreenProps) {
 
   return (
     <div className="w-full h-full flex items-center justify-center px-4">
-      <div className="w-full rounded-3xl shadow-sm p-5 text-center">
+      <div className="w-full p-5 text-center">
         <h2 className="text-[12px] font-bold tracking-widest text-neutral-500 dark:text-neutral-300">
           RUNNING STATS
         </h2>
