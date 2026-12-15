@@ -7,7 +7,7 @@ import StatsScreen from "@/components/watch/StatsScreen";
 const screens = [
     {
         id: "profile",
-        component: (props: any) => <ProfileScreen {...props} />,
+        component: (props: HeroWatchProps) => <ProfileScreen {...props} />,
     },
     {
         id: "stats",

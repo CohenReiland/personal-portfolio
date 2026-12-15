@@ -75,7 +75,7 @@ export default function Home() {
 
           <div className="mt-12 text-center">
             <p className="text-lg text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-              I'm a Computer Science sophomore at NDSU with a passion for software engineering and AI.
+              I&apos;m a Computer Science sophomore at NDSU with a passion for software engineering and AI.
               I enjoy building projects that challenge my problem-solving skills and continuously learning new technologies.
             </p>
             <AboutRunStats />
@@ -175,7 +175,7 @@ export default function Home() {
           </h2>
 
           <p className="text-xl text-gray-600 dark:text-gray-300 mb-12 max-w-2xl mx-auto">
-            I'm always excited to learn, grow, and contribute.
+            I&apos;m always excited to learn, grow, and contribute.
             Whether you want to discuss a project, collaborate on something new, or just connect, feel free to reach out!
           </p>
 
