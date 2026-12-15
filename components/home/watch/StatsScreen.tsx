@@ -7,7 +7,7 @@ type StatsScreenProps = {
 export default function StatsScreen({ stats }: StatsScreenProps) {
   if (!stats) {
     return (
-      <div className="w-full h-full flex items-center justify-center text-xs text-muted">
+      <div className="flex size-full items-center justify-center text-xs text-muted">
         Running stats unavailable
       </div>
     );
@@ -22,30 +22,27 @@ export default function StatsScreen({ stats }: StatsScreenProps) {
   const paceSeconds = (pace % 60).toString().padStart(2, "0");
 
   return (
-    <div className="w-full h-full flex items-center justify-center px-4">
-      <div className="w-full p-5 text-center">
-        <h2 className="text-[12px] font-bold tracking-widest text-neutral-500 dark:text-neutral-300">
-          RUNNING STATS
-        </h2>
-        <p className="text-[10px] text-neutral-500 dark:text-neutral-400">
-          Garmin Forerunner 165
-        </p>
+    <div className="flex size-full flex-col items-center justify-center text-center uppercase">
+      <h2 className="text-[12px] font-bold tracking-[0.16em] text-foreground">
+        Running Stats
+      </h2>
+      <p className="text-[10px] normal-case text-muted">
+        Garmin Forerunner 165
+      </p>
 
-        <div className="mt-0.5">
-          <div className="text-3xl font-extrabold text-neutral-900 dark:text-white leading-none">
-            {miles.toFixed(1)}
-          </div>
-          <div className="mt-1 text-[11px] tracking-widest uppercase text-neutral-500 dark:text-neutral-400">
-            Total Miles Run
-          </div>
-        </div>
-        <div className="my-2 h-px bg-neutral-200 dark:bg-neutral-700" />
+      <p className="mt-2 text-[42px] font-bold leading-none tracking-tight tabular-nums text-foreground">
+        {miles.toFixed(1)}
+      </p>
+      <p className="mt-1 text-[11px] tracking-[0.16em] text-muted">
+        Total miles
+      </p>
 
-        <div className="grid grid-cols-3 gap-2">
-          <Stat label="Runs" value={runs.toString()} />
-          <Stat label="Avg Pace" value={`${paceMinutes}'${paceSeconds}"`} />
-          <Stat label="Total Hours" value={hours.toFixed(1)} />
-        </div>
+      <div className="my-3 h-px w-40 bg-border" />
+
+      <div className="grid w-45 grid-cols-3">
+        <Stat label="Runs" value={runs.toString()} />
+        <Stat label="Pace" value={`${paceMinutes}'${paceSeconds}"`} />
+        <Stat label="Hours" value={hours.toFixed(1)} />
       </div>
     </div>
   );
@@ -53,13 +50,11 @@ export default function StatsScreen({ stats }: StatsScreenProps) {
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex flex-col items-center">
-      <span className="text-m font-semibold text-neutral-900 dark:text-white">
+    <div>
+      <p className="text-[16px] font-semibold tabular-nums text-foreground">
         {value}
-      </span>
-      <span className="text-[11px] tracking-widest text-neutral-500 dark:text-neutral-300">
-        {label}
-      </span>
+      </p>
+      <p className="text-[10px] tracking-widest text-muted">{label}</p>
     </div>
   );
 }
