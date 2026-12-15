@@ -23,6 +23,18 @@ const screens = [
     component: () => <GraduationScreen />,
   },
 ];
+
+// Text and position for each button label
+const labels = [
+  { text: "LIGHT", position: "left-[76px] top-[158px] -rotate-60" },
+  { text: "UP", position: "left-[57px] top-[230px] rotate-90" },
+  { text: "DOWN", position: "left-[76px] top-[302px] rotate-60" },
+  { text: "START", position: "left-[324px] top-[158px] rotate-60" },
+  { text: "BACK", position: "left-[324px] top-[302px] -rotate-60" },
+];
+
+const buttonStyle = "absolute h-[32px] w-[12px] rounded bg-(--watch-button)";
+
 type WatchProps = {
   imageSrc: string;
   runningStats: RunningStats | null;
@@ -56,31 +68,40 @@ export default function Watch({ imageSrc, runningStats }: WatchProps) {
       <div className="absolute left-[112px] top-[44px] h-[56px] w-[176px] rounded-t-2xl rounded-b-lg border border-(--watch-case-border) bg-(--watch-lug)" />
       <div className="absolute left-[112px] top-[360px] h-[56px] w-[176px] rounded-t-lg rounded-b-2xl border border-(--watch-case-border) bg-(--watch-lug)" />
 
-      {/* Up Button */}
+      {/* Left side buttons */}
+      <div className={`${buttonStyle} left-[49px] top-[130px] rotate-30`} />
       <button
         onClick={handleUp}
         type="button"
         aria-label="Previous screen"
-        className="absolute left-[27px] top-[214px] h-[32px] w-[12px] cursor-pointer rounded bg-(--watch-button) before:absolute before:-inset-3 active:translate-x-[2px]"
+        className={`${buttonStyle} left-[27px] top-[214px] cursor-pointer before:absolute before:-inset-3 active:translate-x-[2px]`}
       />
-      {/* Down Button */}
       <button
         onClick={handleDown}
         type="button"
         aria-label="Next screen"
-        className="absolute left-[49px] top-[297px] h-[32px] w-[12px] -rotate-30 cursor-pointer rounded bg-(--watch-button) before:absolute before:-inset-3 active:translate-x-[2px] active:-translate-y-[1px]"
+        className={`${buttonStyle} left-[49px] top-[297px] -rotate-30 cursor-pointer before:absolute before:-inset-3 active:translate-x-[2px] active:-translate-y-[1px]`}
       />
+
+      {/* Right side buttons */}
+      <div
+        className={`${buttonStyle} left-[339px] top-[130px] -rotate-30 inset-ring-2 inset-ring-accent`}
+      />
+      <div className={`${buttonStyle} left-[339px] top-[297px] rotate-30`} />
 
       {/* Case */}
       <div className="absolute left-[35px] top-[65px] size-[330px] rounded-full border border-(--watch-case-border) bg-linear-135 from-(--watch-case-from) to-(--watch-case-to) shadow-[0_30px_60px_rgba(0,0,0,0.22)] dark:shadow-[0_30px_60px_rgba(0,0,0,0.55)]" />
       {/* Bezel */}
       <div className="absolute left-[45px] top-[75px] size-[310px] rounded-full bg-(--watch-bezel) inset-ring inset-ring-(--watch-bezel-ring)" />
-      <span className="absolute left-[57px] top-[230px] -translate-1/2 rotate-90 font-mono text-[8px] tracking-[0.16em] text-(--watch-label)">
-        UP
-      </span>
-      <span className="absolute left-[76px] top-[302px] -translate-1/2 rotate-60 font-mono text-[8px] tracking-[0.16em] text-(--watch-label)">
-        DOWN
-      </span>
+      {labels.map(({ text, position }) => (
+        <span
+          key={text}
+          aria-hidden="true"
+          className={`absolute ${position} -translate-1/2 font-mono text-[8px] tracking-[0.16em] text-(--watch-label)`}
+        >
+          {text}
+        </span>
+      ))}
 
       {/* Screen */}
       <div className="absolute left-[69px] top-[99px] size-[262px] overflow-hidden rounded-full bg-(--watch-screen)">
