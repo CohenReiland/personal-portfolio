@@ -5,24 +5,12 @@ import GraduationScreen from "./GraduationScreen";
 import StatsScreen from "./StatsScreen";
 import type { RunningStats } from "@/services/garmin";
 
-const screens = [
-  {
-    id: "profile",
-    component: ({ imageSrc }: WatchProps) => (
-      <ProfileScreen imageSrc={imageSrc} />
-    ),
-  },
-  {
-    id: "stats",
-    component: ({ runningStats }: WatchProps) => (
-      <StatsScreen stats={runningStats} />
-    ),
-  },
-  {
-    id: "graduation",
-    component: () => <GraduationScreen />,
-  },
-];
+// Moves the screen depending on direction
+const slide = {
+  enter: (direction: number) => ({ y: `${direction * 100}%` }),
+  center: { y: "0%" },
+  exit: (direction: number) => ({ y: `${direction * -100}%` }),
+};
 
 // Text and position for each button label
 const labels = [
@@ -41,18 +29,22 @@ type WatchProps = {
 };
 
 export default function Watch({ imageSrc, runningStats }: WatchProps) {
-  const [screenIndex, setScreenIndex] = useState(0);
-  const [direction, setDirection] = useState<1 | -1>(1);
-  const totalScreens = screens.length;
+  const [step, setStep] = useState(0);
+  const [direction, setDirection] = useState(1);
 
-  const handleUp = () => {
-    setDirection(-1);
-    setScreenIndex((prev) => (prev === 0 ? totalScreens - 1 : prev - 1));
-  };
+  const screens = [
+    <ProfileScreen key="profile" imageSrc={imageSrc} />,
+    <StatsScreen key="stats" stats={runningStats} />,
+    <GraduationScreen key="graduation" />,
+  ];
 
-  const handleDown = () => {
-    setDirection(1);
-    setScreenIndex((prev) => (prev === totalScreens - 1 ? 0 : prev + 1));
+  // Loops around at both ends
+  const screenIndex =
+    ((step % screens.length) + screens.length) % screens.length;
+
+  const changeScreen = (newDirection: number) => {
+    setDirection(newDirection);
+    setStep((prev) => prev + newDirection);
   };
 
   return (
@@ -71,13 +63,13 @@ export default function Watch({ imageSrc, runningStats }: WatchProps) {
       {/* Left side buttons */}
       <div className={`${buttonStyle} left-[49px] top-[130px] rotate-30`} />
       <button
-        onClick={handleUp}
+        onClick={() => changeScreen(-1)}
         type="button"
         aria-label="Previous screen"
         className={`${buttonStyle} left-[27px] top-[214px] cursor-pointer before:absolute before:-inset-3 active:translate-x-[2px]`}
       />
       <button
-        onClick={handleDown}
+        onClick={() => changeScreen(1)}
         type="button"
         aria-label="Next screen"
         className={`${buttonStyle} left-[49px] top-[297px] -rotate-30 cursor-pointer before:absolute before:-inset-3 active:translate-x-[2px] active:-translate-y-[1px]`}
@@ -107,18 +99,16 @@ export default function Watch({ imageSrc, runningStats }: WatchProps) {
       <div className="absolute left-[69px] top-[99px] size-[262px] overflow-hidden rounded-full bg-(--watch-screen)">
         <AnimatePresence initial={false} custom={direction}>
           <motion.div
-            key={screens[screenIndex].id}
+            key={step}
             custom={direction}
-            initial={{ y: direction === 1 ? "100%" : "-100%", opacity: 0 }}
-            animate={{ y: "0%", opacity: 1 }}
-            exit={{ y: direction === 1 ? "-100%" : "100%", opacity: 0 }}
-            transition={{
-              duration: 0.35,
-              ease: "easeInOut",
-            }}
+            variants={slide}
+            initial="enter"
+            animate="center"
+            exit="exit"
+            transition={{ duration: 0.65, ease: [0.2, 0.8, 0.2, 1] }}
             className="absolute inset-0"
           >
-            {screens[screenIndex].component({ imageSrc, runningStats })}
+            {screens[screenIndex]}
           </motion.div>
         </AnimatePresence>
         {/* Glass highlight */}
