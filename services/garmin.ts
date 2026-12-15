@@ -1,10 +1,20 @@
+import { unstable_cache } from "next/cache";
+
 const GARMIN_API = "https://personal.connectapi.garmin.com";
 const PAGE_SIZE = 99;
+const METERS_PER_MILE = 1609.344;
+const ONE_DAY = 60 * 60 * 24;
 
 export type GarminRun = {
   startTimeLocal: string;
   distance: number;
   movingDuration: number;
+};
+
+export type RunTotals = {
+  runs: number;
+  miles: number;
+  seconds: number;
 };
 
 // Use the api key to get a token to access the Garmin API.
@@ -65,3 +75,34 @@ export async function getRuns(): Promise<GarminRun[]> {
 
   return runs;
 }
+
+function addUpRuns(runs: GarminRun[]): RunTotals {
+  let meters = 0;
+  let seconds = 0;
+
+  for (const run of runs) {
+    meters += run.distance;
+    seconds += run.movingDuration;
+  }
+
+  return { runs: runs.length, miles: meters / METERS_PER_MILE, seconds };
+}
+
+// Totals for this year and all time. Requests at most once a day.
+export const getRunningStats = unstable_cache(
+  async () => {
+    const runs = await getRuns();
+    const year = new Date().getFullYear();
+    const runsThisYear = runs.filter((run) =>
+      run.startTimeLocal.startsWith(`${year}-`),
+    );
+
+    return {
+      year,
+      thisYear: addUpRuns(runsThisYear),
+      lifetime: addUpRuns(runs),
+    };
+  },
+  ["running-stats"],
+  { revalidate: ONE_DAY },
+);
