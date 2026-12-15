@@ -9,7 +9,7 @@ import {
   SunMedium,
   MoonStar,
 } from "lucide-react";
-import { useTheme } from "./ThemeProvider";
+import { useTheme } from "@/components/ThemeProvider";
 import { useState, useEffect } from "react";
 
 export default function Navbar() {

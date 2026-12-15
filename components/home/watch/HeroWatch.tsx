@@ -1,8 +1,8 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
-import ProfileScreen from "@/components/watch/ProfileScreen";
-import GraduationScreen from "@/components/watch/GraduationScreen";
-import StatsScreen from "@/components/watch/StatsScreen";
+import ProfileScreen from "./ProfileScreen";
+import GraduationScreen from "./GraduationScreen";
+import StatsScreen from "./StatsScreen";
 
 const screens = [
   {
