@@ -113,6 +113,22 @@ export default function Watch({ imageSrc, runningStats }: WatchProps) {
         </AnimatePresence>
         {/* Glass highlight */}
         <div className="pointer-events-none absolute inset-0 bg-linear-135 from-white/35 to-transparent to-45% dark:from-white/8" />
+        {/* Screen indicator, always white on the photo because it's dark */}
+        <div
+          aria-hidden="true"
+          className={`absolute left-[12px] top-1/2 flex -translate-y-1/2 flex-col gap-[6px] transition-colors duration-300 ${
+            screenIndex === 0 ? "text-white" : "text-foreground"
+          }`}
+        >
+          {screens.map((screen, index) => (
+            <div
+              key={screen.key}
+              className={`w-[5px] rounded-full bg-current transition-all duration-300 ${
+                index === screenIndex ? "h-[14px]" : "h-[5px] opacity-40"
+              }`}
+            />
+          ))}
+        </div>
       </div>
     </div>
   );
