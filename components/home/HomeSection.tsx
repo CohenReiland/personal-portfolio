@@ -24,29 +24,29 @@ export default function HomeSection({ runningStats }: HomeSectionProps) {
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center justify-center px-6 bg-background"
+      className="relative flex min-h-screen items-center justify-center border-b border-border bg-background"
     >
-      <div className="max-w-6xl mx-auto w-full grid md:grid-cols-2 gap-12 items-center">
-        {/* Watch Half */}
-        <div className="flex justify-center md:justify-end mb-4 md:mb-0">
+      <div className="mx-auto flex w-full max-w-300 flex-col items-center justify-center gap-12 px-6 py-24 md:flex-row md:px-12 xl:gap-18 xl:px-16">
+        <div className="shrink-0">
           <Watch imageSrc="/profile.jpg" runningStats={runningStats} />
         </div>
-        {/* Personal Half */}
-        <div className="text-center md:text-left">
-          <h1 className="text-5xl md:text-6xl font-bold text-foreground mb-4">
-            Cohen <span className="text-accent">Reiland</span>
+
+        <div className="flex max-w-155 flex-1 flex-col gap-6 text-center md:text-left">
+          <h1 className="text-5xl font-semibold leading-none tracking-tighter text-foreground xl:text-7xl">
+            Cohen Reiland
           </h1>
-          <p className="text-xl text-body mb-6 text-center md:text-left">
-            Computer Science Sophomore @ NDSU | Software Engineer
+          <p className="text-xl font-medium text-balance text-accent xl:whitespace-nowrap">
+            Computer Science Senior @ NDSU · Software Engineer
           </p>
-          <p className="text-lg text-muted mb-6 text-center md:text-left">
-            Motivated computer science student with a strong interest in
-            software engineering and artificial intelligence.
+          <p className="max-w-135 text-[17px] leading-relaxed text-body">
+            Computer Science student interested in building software that
+            provides business value. Focusing on full-stack web development, AI,
+            and LLMs.
           </p>
-          <div className="mt-6 flex items-center justify-center md:justify-start gap-2 text-muted">
-            <MapPin size={18} className="text-muted" />
-            <span>Alexandria, MN</span>
-          </div>
+          <p className="flex items-center justify-center gap-2 pt-2 font-mono text-[13px] text-muted md:justify-start">
+            <MapPin size={15} strokeWidth={1.5} aria-hidden="true" />
+            Alexandria, MN
+          </p>
         </div>
       </div>
 
