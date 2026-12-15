@@ -1,34 +1,33 @@
-export default function GraduationScreen() {
-  const graduationDate = new Date("2027-05-15");
-  const today = new Date();
+import Image from "next/image";
 
-  const timeDiff = graduationDate.getTime() - today.getTime();
-  const daysLeft = Math.max(0, Math.ceil(timeDiff / (1000 * 3600 * 24)));
+const MS_PER_DAY = 1000 * 60 * 60 * 24;
+
+export default function GraduationScreen() {
+  const graduationDate = new Date("2027-05-15T00:00:00");
+  const timeLeft = graduationDate.getTime() - new Date().getTime();
+  const daysLeft = Math.max(0, Math.ceil(timeLeft / MS_PER_DAY));
 
   return (
-    <div className="w-full h-full flex flex-col items-center justify-center text-center px-4">
-      <img
+    <div className="flex size-full flex-col items-center justify-center gap-2 text-center uppercase">
+      <Image
         src="/ndsu-logo.png"
         alt="NDSU Logo"
-        className="w-16 h-15 mb-0 opacity-90 dark:opacity-80"
+        width={72}
+        height={72}
+        className="h-10 object-cover"
       />
-      <div className="mb-2">
-        <div className="text-[12px] tracking-widest uppercase text-neutral-500 dark:text-neutral-100">
+      <div>
+        <p className="text-[12px] font-semibold tracking-[0.16em] text-foreground">
           Computer Science
-        </div>
-        <div className="text-[10px] tracking-widest uppercase text-neutral-500 dark:text-neutral-400">
+        </p>
+        <p className="text-[10px] tracking-[0.16em] text-muted">
           NDSU · Class of 2027
-        </div>
+        </p>
       </div>
-
-      <div className="mb-2">
-        <div className="text-[52px] font-semibold leading-none text-neutral-900 dark:text-white">
-          {daysLeft}
-        </div>
-        <div className="mt-1 text-[11px] tracking-widest uppercase text-neutral-500 dark:text-neutral-400">
-          Days to Go!
-        </div>
-      </div>
+      <p className="mt-1 text-[56px] font-bold leading-none tracking-tight tabular-nums text-foreground">
+        {daysLeft}
+      </p>
+      <p className="text-[11px] tracking-[0.16em] text-muted">Days to go</p>
     </div>
   );
 }
