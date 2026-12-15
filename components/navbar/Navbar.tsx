@@ -1,16 +1,24 @@
 "use client";
 
 import {
-  LayoutDashboard,
+  House,
   UserRound,
-  Code2,
-  FolderKanban,
-  Send,
+  CodeXml,
+  FolderGit2,
+  Mail,
   SunMedium,
   MoonStar,
 } from "lucide-react";
 import { useTheme } from "@/components/ThemeProvider";
 import { useState, useEffect } from "react";
+
+const navItems = [
+  { id: "home", label: "Home", icon: House },
+  { id: "about", label: "About", icon: UserRound },
+  { id: "skills", label: "Skills", icon: CodeXml },
+  { id: "projects", label: "Projects", icon: FolderGit2 },
+  { id: "contact", label: "Contact", icon: Mail },
+];
 
 export default function Navbar() {
   const { theme, toggleTheme } = useTheme();
@@ -50,127 +58,51 @@ export default function Navbar() {
     return () => observer.disconnect();
   }, []);
 
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (!element) return;
-
-    const rect = element.getBoundingClientRect();
-    const elementTop = rect.top + window.scrollY;
-    const elementHeight = rect.height;
-    const viewportHeight = window.innerHeight;
-
-    const scrollPosition = elementTop - viewportHeight / 2 + elementHeight / 2;
-
-    window.scrollTo({ top: scrollPosition, behavior: "smooth" });
-
-    setMobileMenuOpen(false);
-  };
-
   return (
     <>
       {/* Desktop Section */}
-      <nav
-        className={`hidden md:flex fixed left-0 top-0 h-full z-50 transition-all duration-300 ${
-          scrolled
-            ? "bg-stone-100/80 dark:bg-zinc-900/80 backdrop-blur-md shadow-lg"
-            : "bg-transparent"
-        }`}
-      >
-        {/*Navbar Icons and Links*/}
-        <div className="h-full px-4 py-8 flex flex-col items-center justify-between">
-          <div className="flex flex-col items-center gap-8 flex-1 justify-center">
-            <button
-              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-              className={`group flex flex-col items-center gap-1 transition-all duration-200 rounded-lg p-2 ${
-                activeSection === "home"
-                  ? "bg-blue-100 text-blue-900 dark:bg-blue-900 dark:text-blue-100 scale-110"
-                  : "text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400"
-              }`}
-              title="Home"
-            >
-              <LayoutDashboard size={22} />
-              <span className="text-xs opacity-0 group-hover:opacity-100 transition-opacity">
-                Home
-              </span>
-            </button>
-            <button
-              onClick={() => scrollToSection("about")}
-              className={`group flex flex-col items-center gap-1 transition-all duration-200 rounded-lg p-2 ${
-                activeSection === "about"
-                  ? "bg-blue-100 text-blue-900 dark:bg-blue-900 dark:text-blue-100 scale-110"
-                  : "text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400"
-              }`}
-              title="About"
-            >
-              <UserRound size={22} />
-              <span className="text-xs opacity-0 group-hover:opacity-100 transition-opacity">
-                About
-              </span>
-            </button>
-            <button
-              onClick={() => scrollToSection("skills")}
-              className={`group flex flex-col items-center gap-1 transition-all duration-200 rounded-lg p-2 ${
-                activeSection === "skills"
-                  ? "bg-blue-100 text-blue-900 dark:bg-blue-900 dark:text-blue-100 scale-110"
-                  : "text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400"
-              }`}
-              title="Skills"
-            >
-              <Code2 size={22} />
-              <span className="text-xs opacity-0 group-hover:opacity-100 transition-opacity">
-                Skills
-              </span>
-            </button>
-            <button
-              onClick={() => scrollToSection("projects")}
-              className={`group flex flex-col items-center gap-1 transition-all duration-200 rounded-lg p-2 ${
-                activeSection === "projects"
-                  ? "bg-blue-100 text-blue-900 dark:bg-blue-900 dark:text-blue-100 scale-110"
-                  : "text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400"
-              }`}
-              title="Projects"
-            >
-              <FolderKanban size={22} />
-              <span className="text-xs opacity-0 group-hover:opacity-100 transition-opacity">
-                Projects
-              </span>
-            </button>
-            <button
-              onClick={() => scrollToSection("contact")}
-              className={`group flex flex-col items-center gap-1 transition-all duration-200 rounded-lg p-2 ${
-                activeSection === "contact"
-                  ? "bg-blue-100 text-blue-900 dark:bg-blue-900 dark:text-blue-100 scale-110"
-                  : "text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400"
-              }`}
-              title="Contact"
-            >
-              <Send size={22} />
-              <span className="text-xs opacity-0 group-hover:opacity-100 transition-opacity">
-                Contact
-              </span>
-            </button>
-          </div>
+      <aside className="hidden md:flex fixed left-0 top-0 z-50 h-full w-19 flex-col items-center border-r border-border bg-background py-6 transition-colors">
+        <nav aria-label="Sections" className="my-auto flex flex-col gap-1.5">
+          {navItems.map(({ id, label, icon: Icon }) => {
+            const active = activeSection === id;
 
-          <button
-            onClick={toggleTheme}
-            className="p-3 rounded-full bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors"
-            title={
-              theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"
-            }
-          >
-            <span className="text-xl">
-              {theme === "dark" ? (
-                <SunMedium size={18} />
-              ) : (
-                <MoonStar
-                  size={18}
-                  className="text-gray-500 dark:text-gray-400"
-                />
-              )}
-            </span>
-          </button>
-        </div>
-      </nav>
+            return (
+              <a
+                key={id}
+                href={`#${id}`}
+                title={label}
+                aria-label={label}
+                aria-current={active ? "true" : undefined}
+                className={`relative flex size-11 items-center justify-center rounded-xl transition-colors ${
+                  active
+                    ? "bg-accent/10 text-accent"
+                    : "text-muted hover:text-foreground"
+                }`}
+              >
+                {/* Accent line on the left edge of the rail */}
+                {active && (
+                  <span className="absolute -left-4 h-5 w-0.5 rounded-full bg-accent" />
+                )}
+                <Icon size={20} strokeWidth={1.5} />
+              </a>
+            );
+          })}
+        </nav>
+
+        <button
+          onClick={toggleTheme}
+          className="flex size-11 cursor-pointer items-center justify-center rounded-full border border-border bg-surface text-foreground transition-colors hover:bg-border"
+          title={
+            theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"
+          }
+        >
+          {theme === "dark" ? (
+            <SunMedium size={18} strokeWidth={1.5} />
+          ) : (
+            <MoonStar size={18} strokeWidth={1.5} />
+          )}
+        </button>
+      </aside>
 
       {/* Mobile Section */}
       <div
@@ -241,64 +173,21 @@ export default function Navbar() {
         }`}
       >
         <div className="p-6 flex flex-col gap-6 mt-16">
-          <button
-            onClick={() => {
-              window.scrollTo({ top: 0, behavior: "smooth" });
-              setMobileMenuOpen(false);
-            }}
-            className={`flex items-center gap-4 py-3 px-4 rounded-lg transition-colors ${
-              activeSection === "home"
-                ? "bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300"
-                : "text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800"
-            }`}
-          >
-            <LayoutDashboard size={22} />
-            <span className="text-lg font-medium">Home</span>
-          </button>
-          <button
-            onClick={() => scrollToSection("about")}
-            className={`flex items-center gap-4 py-3 px-4 rounded-lg transition-colors ${
-              activeSection === "about"
-                ? "bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300"
-                : "text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800"
-            }`}
-          >
-            <UserRound size={22} />
-            <span className="text-lg font-medium">About</span>
-          </button>
-          <button
-            onClick={() => scrollToSection("skills")}
-            className={`flex items-center gap-4 py-3 px-4 rounded-lg transition-colors ${
-              activeSection === "skills"
-                ? "bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300"
-                : "text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800"
-            }`}
-          >
-            <Code2 size={22} />
-            <span className="text-lg font-medium">Skills</span>
-          </button>
-          <button
-            onClick={() => scrollToSection("projects")}
-            className={`flex items-center gap-4 py-3 px-4 rounded-lg transition-colors ${
-              activeSection === "projects"
-                ? "bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300"
-                : "text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800"
-            }`}
-          >
-            <FolderKanban size={22} />
-            <span className="text-lg font-medium">Projects</span>
-          </button>
-          <button
-            onClick={() => scrollToSection("contact")}
-            className={`flex items-center gap-4 py-3 px-4 rounded-lg transition-colors ${
-              activeSection === "contact"
-                ? "bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300"
-                : "text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800"
-            }`}
-          >
-            <Send size={22} />
-            <span className="text-lg font-medium">Contact</span>
-          </button>
+          {navItems.map(({ id, label, icon: Icon }) => (
+            <a
+              key={id}
+              href={`#${id}`}
+              onClick={() => setMobileMenuOpen(false)}
+              className={`flex items-center gap-4 py-3 px-4 rounded-lg transition-colors ${
+                activeSection === id
+                  ? "bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300"
+                  : "text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800"
+              }`}
+            >
+              <Icon size={22} />
+              <span className="text-lg font-medium">{label}</span>
+            </a>
+          ))}
         </div>
       </div>
     </>

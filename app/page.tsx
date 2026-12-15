@@ -18,7 +18,7 @@ export default async function Home() {
   });
 
   return (
-    <div className="min-h-screen bg-background transition-colors pt-16 md:pt-0 md:pl-24">
+    <div className="min-h-screen bg-background transition-colors pt-16 md:pt-0 md:pl-19">
       <Navbar />
       <HomeSection runningStats={runningStats} />
       <AboutSection runningStats={runningStats} />
