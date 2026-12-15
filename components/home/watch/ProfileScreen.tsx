@@ -4,7 +4,7 @@ export default function ProfileScreen({ imageSrc }: { imageSrc: string }) {
       <img
         src={imageSrc}
         alt="Profile Photo"
-        className="w-full h-full object-cover object-[50%_15%]"
+        className="w-full h-full object-cover"
       />
       <div
         className="absolute inset-0
