@@ -8,7 +8,13 @@ const ONE_DAY = 60 * 60 * 24;
 export type GarminRun = {
   startTimeLocal: string;
   distance: number;
+  duration: number;
   movingDuration: number;
+  // Fastest time in seconds for each distance, missing if the run was shorter
+  fastestSplit_5000?: number;
+  fastestSplit_10000?: number;
+  fastestSplit_21098?: number;
+  fastestSplit_42195?: number;
 };
 
 export type RunTotals = {
@@ -17,10 +23,20 @@ export type RunTotals = {
   seconds: number;
 };
 
+// Times are in seconds
+export type RunRecords = {
+  fiveK: number | null;
+  tenK: number | null;
+  half: number | null;
+  marathon: number | null;
+  longestRun: { miles: number; seconds: number; date: string } | null;
+};
+
 export type RunningStats = {
   year: number;
   thisYear: RunTotals;
   lifetime: RunTotals;
+  records: RunRecords;
 };
 
 // Use the api key to get a token to access the Garmin API.
@@ -73,9 +89,18 @@ export async function getRuns(): Promise<GarminRun[]> {
   do {
     page = await getRunPage(accessToken, runs.length);
 
-    // Keep time, distance, and moving duration for each run
-    for (const { startTimeLocal, distance, movingDuration } of page) {
-      runs.push({ startTimeLocal, distance, movingDuration });
+    // Keep only the fields we need for each run
+    for (const run of page) {
+      runs.push({
+        startTimeLocal: run.startTimeLocal,
+        distance: run.distance,
+        duration: run.duration,
+        movingDuration: run.movingDuration,
+        fastestSplit_5000: run.fastestSplit_5000,
+        fastestSplit_10000: run.fastestSplit_10000,
+        fastestSplit_21098: run.fastestSplit_21098,
+        fastestSplit_42195: run.fastestSplit_42195,
+      });
     }
   } while (page.length === PAGE_SIZE);
 
@@ -94,7 +119,39 @@ function addUpRuns(runs: GarminRun[]): RunTotals {
   return { runs: runs.length, miles: meters / METERS_PER_MILE, seconds };
 }
 
-// Totals for this year and all time. Requests at most once a day.
+// Get the fastest time for each distance
+function getFastest(times: (number | null | undefined)[]) {
+  const finished = times.filter((time) => time != null);
+
+  return finished.length > 0 ? Math.min(...finished) : null;
+}
+
+function getLongestRun(runs: GarminRun[]) {
+  if (runs.length === 0) return null;
+
+  const longest = runs.reduce((best, run) =>
+    run.distance > best.distance ? run : best,
+  );
+
+  return {
+    miles: longest.distance / METERS_PER_MILE,
+    seconds: longest.duration,
+    date: longest.startTimeLocal,
+  };
+}
+
+// Get the fastest times for each distance and the longest run
+function getRecords(runs: GarminRun[]): RunRecords {
+  return {
+    fiveK: getFastest(runs.map((run) => run.fastestSplit_5000)),
+    tenK: getFastest(runs.map((run) => run.fastestSplit_10000)),
+    half: getFastest(runs.map((run) => run.fastestSplit_21098)),
+    marathon: getFastest(runs.map((run) => run.fastestSplit_42195)),
+    longestRun: getLongestRun(runs),
+  };
+}
+
+// Totals for this year, lifetime, and records
 export const getRunningStats = unstable_cache(
   async (): Promise<RunningStats> => {
     const runs = await getRuns();
@@ -107,6 +164,7 @@ export const getRunningStats = unstable_cache(
       year,
       thisYear: addUpRuns(runsThisYear),
       lifetime: addUpRuns(runs),
+      records: getRecords(runs),
     };
   },
   ["running-stats"],
