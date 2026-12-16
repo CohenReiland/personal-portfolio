@@ -1,16 +1,20 @@
+import { AppWindow, Braces, Database, type LucideIcon } from "lucide-react";
+
 export type Skill = {
   name: string;
   start: string;
 };
 
-type SkillGroup = {
+export type SkillGroup = {
   title: string;
+  icon: LucideIcon;
   skills: Skill[];
 };
 
 export const skillGroups: SkillGroup[] = [
   {
     title: "Languages",
+    icon: Braces,
     skills: [
       { name: "Java", start: "2024-08" },
       { name: "Python", start: "2026-06" },
@@ -21,6 +25,7 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     title: "Frontend",
+    icon: AppWindow,
     skills: [
       { name: "Angular", start: "2026-01" },
       { name: "React / Next.js", start: "2025-12" },
@@ -29,6 +34,7 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     title: "Backend & Data",
+    icon: Database,
     skills: [
       { name: "SQL Server", start: "2025-08" },
       { name: "PostgreSQL", start: "2025-11" },

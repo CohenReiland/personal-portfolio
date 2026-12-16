@@ -1,7 +1,14 @@
 import SkillCard from "./SkillCard";
-import { skillGroups } from "./skills";
+import { monthsSince, skillGroups } from "./skills";
 
 export default function SkillsSection() {
+  // The skill I've used the longest gets a full bar
+  const longestMonths = Math.max(
+    ...skillGroups.flatMap((group) =>
+      group.skills.map((skill) => monthsSince(skill.start)),
+    ),
+  );
+
   return (
     <section id="skills" className="relative px-6 pt-24 pb-60 bg-background">
       <div className="max-w-5xl mx-auto w-full">
@@ -13,9 +20,8 @@ export default function SkillsSection() {
           {skillGroups.map((group) => (
             <SkillCard
               key={group.title}
-              title={group.title}
-              skills={group.skills}
-              accentColor="bg-accent"
+              group={group}
+              longestMonths={longestMonths}
             />
           ))}
         </div>
