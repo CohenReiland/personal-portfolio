@@ -100,7 +100,7 @@ export type GitHubStats = {
 };
 
 // Fetch github repo data and cache it
-async function fetchGitHub(query: string, variables = {}) {
+export async function fetchGitHub(query: string, variables = {}) {
   const response = await fetch(GITHUB_API, {
     method: "POST",
     headers: {
