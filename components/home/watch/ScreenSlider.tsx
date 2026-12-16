@@ -1,7 +1,7 @@
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { useState, type ReactNode } from "react";
 
-// Screen being displayed 
+// Screen being displayed
 const center = { y: "0%", opacity: 1 };
 
 // Moves the screen depending on direction

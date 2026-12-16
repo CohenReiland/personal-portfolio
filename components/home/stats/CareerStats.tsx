@@ -6,6 +6,7 @@ import {
   useState,
   type TouchEvent,
 } from "react";
+import ConfirmScreen from "../watch/ConfirmScreen";
 import ScreenSlider, { useScreens } from "../watch/ScreenSlider";
 import StatPage, { type StatPageProps } from "./StatPage";
 
@@ -25,6 +26,7 @@ const lugStyle =
   "absolute left-[31.7%] h-screen w-[36.6%] border border-(--watch-case-border) bg-(--watch-lug)";
 
 const CASE_SIZE = 0.95;
+const SMALL_CASE = 330; // Width of the small watch case in pixels
 const SCROLL_WAIT = 700;
 const SWIPE_DISTANCE = 40;
 const ease = [0.65, 0, 0.35, 1] as const;
@@ -123,9 +125,12 @@ export default function CareerStats({
 
   // Fade the watch instead of zooming when someone has animations turned off
   const fullScreen = { x: 0, y: 0, scale: 1, opacity: 1 };
-  const watchStart = useReducedMotion()
+  const reduceMotion = useReducedMotion();
+  const watchStart = reduceMotion
     ? { ...fullScreen, opacity: 0 }
     : { ...fullScreen, ...zoomStart };
+  // Makes the confirm screen match the size it had on the small watch
+  const confirmScale = smallCase.width / zoomStart.scale / SMALL_CASE;
   const fade = {
     initial: { opacity: 0 },
     animate: { opacity: closing ? 0 : 1 },
@@ -236,6 +241,16 @@ export default function CareerStats({
               />
             ))}
           </div>
+          {/* Starts as the confirm screen, then fades into the first page */}
+          {phase === "opening" && !reduceMotion && (
+            <div
+              inert
+              style={{ scale: confirmScale }}
+              className="absolute left-1/2 top-1/2 size-[310px] -translate-1/2"
+            >
+              <ConfirmScreen starting />
+            </div>
+          )}
         </div>
       </motion.div>
     </dialog>
