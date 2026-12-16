@@ -68,13 +68,13 @@ export default function Watch({ imageSrc, runningStats }: WatchProps) {
         onClick={() => changeScreen(-1)}
         type="button"
         aria-label="Previous screen"
-        className={`${buttonStyle} left-[27px] top-[214px] cursor-pointer before:absolute before:-inset-3 active:translate-x-[2px]`}
+        className={`${buttonStyle} left-[27px] top-[214px] cursor-pointer before:absolute before:-inset-3 max-lg:before:-inset-5 active:translate-x-[2px]`}
       />
       <button
         onClick={() => changeScreen(1)}
         type="button"
         aria-label="Next screen"
-        className={`${buttonStyle} left-[49px] top-[297px] -rotate-30 cursor-pointer before:absolute before:-inset-3 active:translate-x-[2px] active:-translate-y-[1px]`}
+        className={`${buttonStyle} left-[49px] top-[297px] -rotate-30 cursor-pointer before:absolute before:-inset-3 max-lg:before:-inset-5 active:translate-x-[2px] active:-translate-y-[1px]`}
       />
 
       {/* Right side buttons */}

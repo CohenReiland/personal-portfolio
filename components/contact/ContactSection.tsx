@@ -7,7 +7,7 @@ const linkStyle =
 export default function ContactSection() {
   return (
     <section id="contact" className="bg-background">
-      <div className="mx-auto flex max-w-280 flex-col items-center gap-6 px-6 pt-30 pb-24 text-center md:px-12 xl:px-16">
+      <div className="mx-auto flex max-w-280 flex-col items-center gap-6 px-6 py-24 text-center md:px-12 md:pt-30 xl:px-16">
         <h2 className="text-[40px] font-semibold leading-[1.1] tracking-tight text-foreground">
           Contact Me
         </h2>

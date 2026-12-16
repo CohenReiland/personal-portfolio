@@ -8,7 +8,7 @@ type AboutSectionProps = {
 export default function AboutSection({ runningStats }: AboutSectionProps) {
   return (
     <section id="about" className="border-b border-border bg-background">
-      <div className="mx-auto grid max-w-280 items-start gap-16 px-6 py-30 md:px-12 lg:grid-cols-2 xl:px-16">
+      <div className="mx-auto grid max-w-280 items-start gap-16 px-6 py-24 md:px-12 md:py-30 lg:grid-cols-2 xl:px-16">
         <div className="flex flex-col gap-5 text-[17px] leading-[1.7] text-body">
           <h2 className="text-[40px] font-semibold leading-[1.1] tracking-tight text-foreground">
             About

@@ -12,7 +12,7 @@ export default function HomeSection({ runningStats }: HomeSectionProps) {
       id="home"
       className="relative flex min-h-screen items-center justify-center border-b border-border bg-background"
     >
-      <div className="mx-auto flex w-full max-w-300 flex-col items-center justify-center gap-12 px-6 py-24 md:flex-row md:px-12 xl:gap-18 xl:px-16">
+      <div className="mx-auto flex w-full max-w-300 flex-col items-center justify-center gap-12 px-6 py-12 md:flex-row md:px-12 md:py-24 xl:gap-18 xl:px-16">
         <div className="shrink-0">
           <Watch imageSrc="/profile.jpg" runningStats={runningStats} />
         </div>

@@ -11,7 +11,7 @@ export default function SkillsSection() {
 
   return (
     <section id="skills" className="border-b border-border bg-background">
-      <div className="mx-auto flex max-w-280 flex-col gap-10 px-6 py-30 md:px-12 xl:px-16">
+      <div className="mx-auto flex max-w-280 flex-col gap-10 px-6 py-24 md:px-12 md:py-30 xl:px-16">
         <h2 className="text-[40px] font-semibold leading-[1.1] tracking-tight text-foreground">
           Skills
         </h2>

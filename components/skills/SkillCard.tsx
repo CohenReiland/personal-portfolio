@@ -7,7 +7,7 @@ type SkillCardProps = {
 
 // The header and every row share these columns
 const columns =
-  "grid grid-cols-[20px_minmax(0,1fr)_25%_28px] items-center gap-2.5";
+  "grid grid-cols-[20px_minmax(0,1fr)_20%_28px] sm:grid-cols-[20px_minmax(0,1fr)_25%_28px] items-center gap-2.5";
 
 export default function SkillCard({ group, longestMonths }: SkillCardProps) {
   const Icon = group.icon;
