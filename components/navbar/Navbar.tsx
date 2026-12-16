@@ -108,7 +108,7 @@ export default function Navbar() {
       {/* Mobile Menu */}
       <nav
         aria-label="Mobile sections"
-        className={`md:hidden fixed top-0 right-0 z-50 flex h-full w-64 flex-col gap-2 border-l border-border bg-surface px-6 pt-22 transition-all duration-300 ${
+        className={`md:hidden fixed top-0 right-0 z-50 flex h-full w-64 flex-col gap-2 border-l border-border bg-surface px-6 pt-22 transition-all duration-300 motion-reduce:transition-none ${
           mobileMenuOpen ? "translate-x-0" : "invisible translate-x-full"
         }`}
       >

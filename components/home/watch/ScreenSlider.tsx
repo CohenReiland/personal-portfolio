@@ -1,11 +1,21 @@
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { useState, type ReactNode } from "react";
+
+// Screen being displayed 
+const center = { y: "0%", opacity: 1 };
 
 // Moves the screen depending on direction
 const slide = {
-  enter: (direction: number) => ({ y: `${direction * 100}%` }),
-  center: { y: "0%" },
-  exit: (direction: number) => ({ y: `${direction * -100}%` }),
+  enter: (direction: number) => ({ y: `${direction * 100}%`, opacity: 1 }),
+  center,
+  exit: (direction: number) => ({ y: `${direction * -100}%`, opacity: 1 }),
+};
+
+// Used instead of the slide when someone has animations turned off
+const fade = {
+  enter: { y: "0%", opacity: 0 },
+  center,
+  exit: { y: "0%", opacity: 0 },
 };
 
 // Keeps track of which screen is showing
@@ -36,12 +46,14 @@ export default function ScreenSlider({
   direction,
   children,
 }: ScreenSliderProps) {
+  const reduceMotion = useReducedMotion();
+
   return (
     <AnimatePresence initial={false} custom={direction}>
       <motion.div
         key={step}
         custom={direction}
-        variants={slide}
+        variants={reduceMotion ? fade : slide}
         initial="enter"
         animate="center"
         exit="exit"

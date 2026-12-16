@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   useEffect,
   useEffectEvent,
@@ -120,6 +120,12 @@ export default function CareerStats({
 
   const closing = phase === "closing";
   const transition = { duration: closing ? 0.7 : 0.9, ease };
+
+  // Fade the watch instead of zooming when someone has animations turned off
+  const fullScreen = { x: 0, y: 0, scale: 1, opacity: 1 };
+  const watchStart = useReducedMotion()
+    ? { ...fullScreen, opacity: 0 }
+    : { ...fullScreen, ...zoomStart };
   const fade = {
     initial: { opacity: 0 },
     animate: { opacity: closing ? 0 : 1 },
@@ -153,8 +159,8 @@ export default function CareerStats({
 
       {/* Positions are percents so the watch fits any screen */}
       <motion.div
-        initial={zoomStart}
-        animate={closing ? zoomStart : { x: 0, y: 0, scale: 1 }}
+        initial={watchStart}
+        animate={closing ? watchStart : fullScreen}
         transition={transition}
         onAnimationComplete={() =>
           closing ? dialogRef.current?.close() : setPhase("open")
