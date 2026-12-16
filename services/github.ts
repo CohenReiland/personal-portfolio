@@ -42,6 +42,24 @@ const PINNED_REPOS_QUERY = `
   }
 `;
 
+const STATS_QUERY = `
+  query ($yearStart: DateTime!) {
+    user(login: "CohenReiland") {
+      repositories(first: 100, privacy: PUBLIC, ownerAffiliations: OWNER) {
+        totalCount
+        nodes { isFork primaryLanguage { name } }
+      }
+      pinnedItems(types: REPOSITORY) { totalCount }
+      contributionsCollection(from: $yearStart) {
+        contributionCalendar {
+          totalContributions
+          weeks { contributionDays { contributionCount } }
+        }
+      }
+    }
+  }
+`;
+
 type GitHubRepo = {
   name: string;
   description: string | null;
@@ -50,6 +68,16 @@ type GitHubRepo = {
   isPrivate: boolean;
   primaryLanguage: { name: string; color: string } | null;
   repositoryTopics: { nodes: { topic: { name: string } }[] };
+};
+
+type StatsRepo = {
+  isFork: boolean;
+  primaryLanguage: { name: string } | null;
+};
+
+type ContributionCalendar = {
+  totalContributions: number;
+  weeks: { contributionDays: { contributionCount: number }[] }[];
 };
 
 export type PinnedRepo = {
@@ -61,6 +89,40 @@ export type PinnedRepo = {
   language: { name: string; color: string } | null;
   topics: string[];
 };
+
+export type GitHubStats = {
+  publicRepos: number;
+  pinnedRepos: number;
+  topLanguage: string | null;
+  contributions: number;
+  longestStreak: number;
+  activeDays: number;
+};
+
+// Fetch github repo data and cache it
+async function fetchGitHub(query: string, variables = {}) {
+  const response = await fetch(GITHUB_API, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${process.env.GITHUB_TOKEN}`,
+    },
+    body: JSON.stringify({ query, variables }),
+    next: { revalidate: ONE_HOUR },
+  });
+
+  if (!response.ok) {
+    throw new Error(`Failed to fetch from GitHub (${response.status})`);
+  }
+
+  const { data, errors } = await response.json();
+
+  // Throw reported errors
+  if (errors) {
+    throw new Error(`Failed to fetch from GitHub (${errors[0].message})`);
+  }
+
+  return data;
+}
 
 // Turns titles with dashes into clean titles
 function getTitle(name: string) {
@@ -79,26 +141,7 @@ function pickTopics(topics: string[]) {
 
 // Loads the repos pinned on my GitHub profile.
 export async function getPinnedRepos(): Promise<PinnedRepo[]> {
-  const response = await fetch(GITHUB_API, {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${process.env.GITHUB_TOKEN}`,
-    },
-    body: JSON.stringify({ query: PINNED_REPOS_QUERY }),
-    next: { revalidate: ONE_HOUR },
-  });
-
-  if (!response.ok) {
-    throw new Error(`Failed to fetch pinned repos (${response.status})`);
-  }
-
-  const { data, errors } = await response.json();
-
-  // GitHub reports query errors
-  if (errors) {
-    throw new Error(`Failed to fetch pinned repos (${errors[0].message})`);
-  }
-
+  const data = await fetchGitHub(PINNED_REPOS_QUERY);
   const repos: GitHubRepo[] = data.user.pinnedItems.nodes;
 
   return repos
@@ -114,4 +157,58 @@ export async function getPinnedRepos(): Promise<PinnedRepo[]> {
         repo.repositoryTopics.nodes.map(({ topic }) => topic.name),
       ),
     }));
+}
+
+// Get the most common language from a list of languages
+function getTopLanguage(languages: string[]) {
+  const counts: Record<string, number> = {};
+
+  for (const language of languages) {
+    counts[language] = (counts[language] ?? 0) + 1;
+  }
+
+  const sorted = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+
+  return sorted[0] ?? null;
+}
+
+// Get the most days in a row with a contribution
+function getLongestStreak(days: number[]) {
+  let longest = 0;
+  let current = 0;
+
+  for (const count of days) {
+    current = count > 0 ? current + 1 : 0;
+    longest = Math.max(longest, current);
+  }
+
+  return longest;
+}
+
+// Get the repo and contribution numbers for this year.
+export async function getGitHubStats(): Promise<GitHubStats> {
+  const year = new Date().getFullYear();
+  const { user } = await fetchGitHub(STATS_QUERY, {
+    yearStart: `${year}-01-01T00:00:00Z`,
+  });
+
+  // Get the repo and contribution numbers for this year.
+  const repos: StatsRepo[] = user.repositories.nodes;
+  const ownRepos = repos.filter((repo) => !repo.isFork);
+  const calendar: ContributionCalendar =
+    user.contributionsCollection.contributionCalendar;
+  const days = calendar.weeks.flatMap((week) =>
+    week.contributionDays.map((day) => day.contributionCount),
+  );
+
+  return {
+    publicRepos: user.repositories.totalCount,
+    pinnedRepos: user.pinnedItems.totalCount,
+    topLanguage: getTopLanguage(
+      ownRepos.flatMap((repo) => repo.primaryLanguage?.name ?? []),
+    ),
+    contributions: calendar.totalContributions,
+    longestStreak: getLongestStreak(days),
+    activeDays: days.filter((count) => count > 0).length,
+  };
 }
