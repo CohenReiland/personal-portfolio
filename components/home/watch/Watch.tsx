@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence } from "framer-motion";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import ConfirmScreen from "./ConfirmScreen";
 import ProfileScreen from "./ProfileScreen";
 import GraduationScreen from "./GraduationScreen";
@@ -37,7 +37,9 @@ export default function Watch({
   statPages,
 }: WatchProps) {
   const [confirming, setConfirming] = useState(false);
-  const [showStats, setShowStats] = useState(false);
+  const caseRef = useRef<HTMLDivElement>(null);
+  // Where the case was when the stats opened
+  const [statsFrom, setStatsFrom] = useState<DOMRect | null>(null);
 
   const screens = [
     <ProfileScreen key="profile" imageSrc={imageSrc} />,
@@ -51,12 +53,16 @@ export default function Watch({
 
   const openStats = () => {
     setConfirming(false);
-    setShowStats(true);
+    setStatsFrom(caseRef.current?.getBoundingClientRect() ?? null);
   };
 
   return (
     <>
-      <div className="relative h-[460px] w-[400px] shrink-0 max-lg:[zoom:0.75]">
+      <div
+        className={`relative h-[460px] w-[400px] shrink-0 max-lg:[zoom:0.75] ${
+          statsFrom ? "opacity-0 transition-opacity duration-200" : ""
+        }`}
+      >
         {/* Straps */}
         <div className="absolute left-[130px] top-0 h-[70px] w-[140px] border border-t-0 border-(--watch-strap-border) bg-(--watch-strap)" />
         <div className="absolute bottom-0 left-[130px] h-[70px] w-[140px] border border-b-0 border-(--watch-strap-border) bg-(--watch-strap)" />
@@ -98,7 +104,10 @@ export default function Watch({
         />
 
         {/* Case */}
-        <div className="absolute left-[35px] top-[65px] size-[330px] rounded-full border border-(--watch-case-border) bg-linear-135 from-(--watch-case-from) to-(--watch-case-to) shadow-[0_30px_60px_rgba(0,0,0,0.22)] dark:shadow-[0_30px_60px_rgba(0,0,0,0.55)]" />
+        <div
+          ref={caseRef}
+          className="absolute left-[35px] top-[65px] size-[330px] rounded-full border border-(--watch-case-border) bg-linear-135 from-(--watch-case-from) to-(--watch-case-to) shadow-[0_30px_60px_rgba(0,0,0,0.22)] dark:shadow-[0_30px_60px_rgba(0,0,0,0.55)]"
+        />
         {/* Bezel */}
         <div className="absolute left-[45px] top-[75px] size-[310px] rounded-full bg-(--watch-bezel) inset-ring inset-ring-(--watch-bezel-ring)" />
         {labels.map(({ text, position }) => (
@@ -144,8 +153,12 @@ export default function Watch({
           </AnimatePresence>
         </div>
       </div>
-      {showStats && (
-        <CareerStats pages={statPages} onClose={() => setShowStats(false)} />
+      {statsFrom && (
+        <CareerStats
+          pages={statPages}
+          smallCase={statsFrom}
+          onClose={() => setStatsFrom(null)}
+        />
       )}
     </>
   );

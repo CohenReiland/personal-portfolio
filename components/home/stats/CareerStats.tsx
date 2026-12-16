@@ -1,4 +1,5 @@
-import { useEffect, useRef } from "react";
+import { motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 import ScreenSlider, { useScreens } from "../watch/ScreenSlider";
 import StatPage, { type StatPageProps } from "./StatPage";
 
@@ -17,14 +18,36 @@ const pressStyle = "cursor-pointer before:absolute before:-inset-5";
 const lugStyle =
   "absolute left-[31.7%] h-screen w-[36.6%] border border-(--watch-case-border) bg-(--watch-lug)";
 
+const CASE_SIZE = 0.95;
+const ease = [0.65, 0, 0.35, 1] as const;
+
+// Get the starting position for the zoom animation based on the watch position.
+function getZoomStart(smallCase: DOMRect) {
+  const { innerWidth, innerHeight } = window;
+  const size = Math.min(innerWidth, innerHeight);
+
+  return {
+    x: smallCase.left + smallCase.width / 2 - innerWidth / 2,
+    y: smallCase.top + smallCase.height / 2 - innerHeight / 2,
+    scale: smallCase.width / (size * CASE_SIZE),
+  };
+}
+
 type CareerStatsProps = {
   pages: StatPageProps[];
+  smallCase: DOMRect;
   onClose: () => void;
 };
 
 // The watch in full screen.
-export default function CareerStats({ pages, onClose }: CareerStatsProps) {
+export default function CareerStats({
+  pages,
+  smallCase,
+  onClose,
+}: CareerStatsProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const [zoomStart] = useState(() => getZoomStart(smallCase));
+  const [phase, setPhase] = useState<"opening" | "open" | "closing">("opening");
   const { step, direction, screenIndex, changeScreen } = useScreens(
     pages.length,
   );
@@ -34,18 +57,52 @@ export default function CareerStats({ pages, onClose }: CareerStatsProps) {
     if (!dialogRef.current?.open) dialogRef.current?.showModal();
   }, []);
 
+  const closing = phase === "closing";
+  const transition = { duration: closing ? 0.7 : 0.9, ease };
+  const fade = {
+    initial: { opacity: 0 },
+    animate: { opacity: closing ? 0 : 1 },
+    transition,
+  };
+
   return (
     <dialog
       ref={dialogRef}
       onClose={onClose}
+      onCancel={(event) => {
+        // Zoom out on Esc before closing
+        event.preventDefault();
+        setPhase("closing");
+      }}
+      data-phase={phase}
       aria-label="Career Stats"
-      className="size-full max-h-none max-w-none place-items-center overflow-hidden bg-background dark:bg-[#050607] text-foreground open:grid"
+      className="h-dvh max-h-none w-screen max-w-none place-items-center overflow-hidden bg-transparent text-foreground backdrop:bg-transparent open:grid"
     >
+      {/* Background that covers the page */}
+      <motion.div
+        {...fade}
+        className="absolute inset-0 bg-background dark:bg-[#050607]"
+      >
+        <p className="absolute bottom-7 left-8 hidden font-mono text-xs tracking-wider text-muted lg:block">
+          UP / DOWN to browse - BACK or Esc to exit
+        </p>
+      </motion.div>
+
       {/* Positions are percents so the watch fits any screen */}
-      <div className="@container relative size-[min(100dvw,100dvh)]">
+      <motion.div
+        initial={zoomStart}
+        animate={closing ? zoomStart : { x: 0, y: 0, scale: 1 }}
+        transition={transition}
+        onAnimationComplete={() =>
+          closing ? dialogRef.current?.close() : setPhase("open")
+        }
+        className="@container relative size-[min(100dvw,100dvh)]"
+      >
         {/* Lugs that run off the top and bottom of the page */}
-        <div className={`${lugStyle} bottom-[93.3%] rounded-b-3xl`} />
-        <div className={`${lugStyle} top-[93.3%] rounded-t-3xl`} />
+        <motion.div {...fade} className="absolute inset-0">
+          <div className={`${lugStyle} bottom-[93.3%] rounded-b-3xl`} />
+          <div className={`${lugStyle} top-[93.3%] rounded-t-3xl`} />
+        </motion.div>
 
         {/* Left side buttons */}
         <div className={`${buttonStyle} left-[6.7%] top-[22.4%] rotate-30`} />
@@ -67,7 +124,7 @@ export default function CareerStats({ pages, onClose }: CareerStatsProps) {
           className={`${buttonStyle} left-[91.3%] top-[22.4%] -rotate-30 inset-ring-2 inset-ring-accent`}
         />
         <button
-          onClick={() => dialogRef.current?.close()}
+          onClick={() => setPhase("closing")}
           type="button"
           aria-label="Exit Career Stats"
           className={`${buttonStyle} ${pressStyle} left-[91.3%] top-[71.3%] rotate-30 active:-translate-x-[2px] active:-translate-y-[1px]`}
@@ -111,11 +168,7 @@ export default function CareerStats({ pages, onClose }: CareerStatsProps) {
             ))}
           </div>
         </div>
-      </div>
-
-      <p className="absolute bottom-7 left-8 hidden font-mono text-xs tracking-wider text-muted lg:block">
-        UP / DOWN to browse · BACK or Esc to exit
-      </p>
+      </motion.div>
     </dialog>
   );
 }

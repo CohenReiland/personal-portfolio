@@ -71,8 +71,8 @@
   }
 }
 
-/* The page stays still behind the career stats */
-html:has(dialog[open]) {
+/* Hide the scroll bar while on the career stats page */
+html:has(dialog[data-phase="open"]) {
   overflow: hidden;
 }
 
