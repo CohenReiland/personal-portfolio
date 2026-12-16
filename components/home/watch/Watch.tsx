@@ -1,19 +1,13 @@
 "use client";
 
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence } from "framer-motion";
 import { useState } from "react";
 import ConfirmScreen from "./ConfirmScreen";
 import ProfileScreen from "./ProfileScreen";
 import GraduationScreen from "./GraduationScreen";
+import ScreenSlider, { useScreens } from "./ScreenSlider";
 import StatsScreen from "./StatsScreen";
 import type { RunningStats } from "@/services/garmin";
-
-// Moves the screen depending on direction
-const slide = {
-  enter: (direction: number) => ({ y: `${direction * 100}%` }),
-  center: { y: "0%" },
-  exit: (direction: number) => ({ y: `${direction * -100}%` }),
-};
 
 // Text and position for each button label
 const labels = [
@@ -35,8 +29,6 @@ type WatchProps = {
 };
 
 export default function Watch({ imageSrc, runningStats }: WatchProps) {
-  const [step, setStep] = useState(0);
-  const [direction, setDirection] = useState(1);
   const [confirming, setConfirming] = useState(false);
 
   const screens = [
@@ -45,16 +37,9 @@ export default function Watch({ imageSrc, runningStats }: WatchProps) {
     <GraduationScreen key="graduation" />,
   ];
 
-  // Loops around at both ends
-  const screenIndex =
-    ((step % screens.length) + screens.length) % screens.length;
-
-  const changeScreen = (newDirection: number) => {
-    if (confirming) return;
-
-    setDirection(newDirection);
-    setStep((prev) => prev + newDirection);
-  };
+  const { step, direction, screenIndex, changeScreen } = useScreens(
+    screens.length,
+  );
 
   return (
     <div className="relative h-[460px] w-[400px] shrink-0 max-lg:[zoom:0.75]">
@@ -72,13 +57,13 @@ export default function Watch({ imageSrc, runningStats }: WatchProps) {
       {/* Left side buttons */}
       <div className={`${buttonStyle} left-[49px] top-[130px] rotate-30`} />
       <button
-        onClick={() => changeScreen(-1)}
+        onClick={() => !confirming && changeScreen(-1)}
         type="button"
         aria-label="Previous screen"
         className={`${buttonStyle} ${pressStyle} left-[27px] top-[214px] active:translate-x-[2px]`}
       />
       <button
-        onClick={() => changeScreen(1)}
+        onClick={() => !confirming && changeScreen(1)}
         type="button"
         aria-label="Next screen"
         className={`${buttonStyle} ${pressStyle} left-[49px] top-[297px] -rotate-30 active:translate-x-[2px] active:-translate-y-[1px]`}
@@ -114,20 +99,9 @@ export default function Watch({ imageSrc, runningStats }: WatchProps) {
 
       {/* Screen */}
       <div className="absolute left-[69px] top-[99px] size-[262px] overflow-hidden rounded-full bg-(--watch-screen)">
-        <AnimatePresence initial={false} custom={direction}>
-          <motion.div
-            key={step}
-            custom={direction}
-            variants={slide}
-            initial="enter"
-            animate="center"
-            exit="exit"
-            transition={{ duration: 0.65, ease: [0.2, 0.8, 0.2, 1] }}
-            className="absolute inset-0"
-          >
-            {screens[screenIndex]}
-          </motion.div>
-        </AnimatePresence>
+        <ScreenSlider step={step} direction={direction}>
+          {screens[screenIndex]}
+        </ScreenSlider>
         {/* Glass highlight */}
         <div className="pointer-events-none absolute inset-0 bg-linear-135 from-white/35 to-transparent to-45% dark:from-white/8" />
         {/* Screen indicator, always white on the photo because it's dark */}
