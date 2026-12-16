@@ -1,43 +1,41 @@
 import { Github, Linkedin } from "lucide-react";
 import EmailButton from "./EmailButton";
 
+const linkStyle =
+  "flex h-12 items-center justify-center gap-2.5 rounded-xl border border-border bg-surface px-5.5 text-[15px] font-medium text-foreground transition-colors hover:bg-border";
+
 export default function ContactSection() {
   return (
-    <section id="contact" className="relative px-6 pt-24 pb-60 bg-background">
-      <div className="max-w-4xl mx-auto w-full text-center">
-        <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-12">
+    <section id="contact" className="bg-background">
+      <div className="mx-auto flex max-w-280 flex-col items-center gap-6 px-6 pt-30 pb-24 text-center md:px-12 xl:px-16">
+        <h2 className="text-[40px] font-semibold leading-[1.1] tracking-tight text-foreground">
           Contact Me
         </h2>
-
-        <p className="text-xl text-body mb-12 max-w-2xl mx-auto">
+        <p className="max-w-150 text-[17px] leading-[1.7] text-balance text-body">
           I&apos;m always excited to learn, grow, and contribute. Whether you
-          want to discuss a project, collaborate on something new, or just
-          connect, feel free to reach out!
+          want to talk about a project, collaborate on something new, or just
+          connect, feel free to reach out.
         </p>
 
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-8">
+        <div className="flex w-full flex-col gap-3 pt-4 sm:flex-row sm:justify-center">
           <EmailButton />
-
-          {/* GitHub Button */}
           <a
             href="https://github.com/CohenReiland"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-3 px-6 py-3 bg-surface text-foreground rounded-lg hover:bg-border transition-colors w-full sm:w-auto justify-center"
+            className={linkStyle}
           >
-            <Github size={22} />
-            <span className="font-medium">GitHub</span>
+            <Github size={18} strokeWidth={1.5} aria-hidden="true" />
+            GitHub
           </a>
-
-          {/* LinkedIn Button */}
           <a
             href="https://www.linkedin.com/in/cohen-reiland"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-3 px-6 py-3 bg-surface text-foreground rounded-lg hover:bg-border transition-colors w-full sm:w-auto justify-center"
+            className={linkStyle}
           >
-            <Linkedin size={22} />
-            <span className="font-medium">LinkedIn</span>
+            <Linkedin size={18} strokeWidth={1.5} aria-hidden="true" />
+            LinkedIn
           </a>
         </div>
       </div>

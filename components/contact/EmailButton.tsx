@@ -1,4 +1,5 @@
 "use client";
+
 import { useState } from "react";
 import { Check, Mail } from "lucide-react";
 
@@ -15,13 +16,16 @@ export default function EmailButton() {
     setTimeout(() => setCopied(false), 2000);
   };
 
+  const Icon = copied ? Check : Mail;
+
   return (
     <button
+      type="button"
       onClick={handleClick}
-      className="flex items-center gap-3 px-6 py-3 bg-surface text-foreground rounded-lg hover:bg-border transition-colors w-full sm:w-auto justify-center"
+      className="flex h-12 cursor-pointer items-center justify-center gap-2.5 rounded-xl bg-accent px-5.5 text-[15px] font-semibold text-background transition-opacity hover:opacity-90"
     >
-      {copied ? <Check size={22} /> : <Mail size={22} />}
-      <span>{copied ? "Email Copied" : "Email"}</span>
+      <Icon size={18} aria-hidden="true" />
+      {copied ? "Email copied" : "Email"}
     </button>
   );
 }
