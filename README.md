@@ -1,15 +1,15 @@
 # Personal Portfolio
 
-A modern, responsive portfolio website built with Next.js and React, featuring dark/light theme support, Garmin running stats, and smooth animations.
+My portfolio website, built with Next.js and React around a working Garmin-style watch. It loads my projects from GitHub and my running stats from Garmin.
 
 ## Features
 
-- **Theme Toggle**: Persistent dark and light mode with smooth color transitions
-- **Garmin Integration**: Running statistics loaded from the Garmin Connect Personal API once a day
-- **Responsive Design**: Fully responsive layout optimized for mobile and desktop viewing
-- **Custom Components**: Animated smartwatch display, running stats dashboard, and gradient section transitions
-- **Project Showcase**: Featured projects with live links, screenshots, and technology tags
-- **Contact Integration**: Direct email with copy-to-clipboard, GitHub, and LinkedIn links
+- **Interactive Watch**: Press UP and DOWN to change screens, or START to open Career Stats
+- **Career Stats**: A full-screen watch with stats from GitHub, Garmin, and my NeetCode repo
+- **Pinned Projects**: Project cards load from my pinned GitHub repositories
+- **Running Stats**: Totals and personal records from the Garmin Connect Personal API
+- **Light and Dark Themes**: Dark by default, and your choice is saved
+- **Responsive and Accessible**: Works on phones, with the keyboard, and with animations turned off
 
 ## Demo
 
@@ -19,12 +19,13 @@ _Click the image above to go to the website_
 
 ## Tech Stack
 
-- Next.js 16.1.1
+- Next.js 16.5.2
 - React 19.2.3
 - TypeScript 5.9.3
 - Tailwind CSS 4.1.18
 - Framer Motion 12.24.10
 - Lucide React (icons)
+- GitHub GraphQL API
 - Garmin Connect Personal API
 
 ## Getting Started
@@ -32,8 +33,9 @@ _Click the image above to go to the website_
 ### Prerequisites
 
 - Node.js 20.9.0 or higher
-- npm, yarn, pnpm, or bun
-- Garmin Connect Personal API key (optional for running stats)
+- npm
+- GitHub personal access token (optional, for projects and GitHub stats)
+- Garmin Connect Personal API key (optional, for running stats)
 
 ### Setup
 
@@ -44,9 +46,10 @@ _Click the image above to go to the website_
 npm install
 ```
 
-3. Create a `.env.local` file for the running stats (optional):
+3. Create a `.env.local` file (optional):
 
 ```env
+GITHUB_TOKEN=your_token
 GARMIN_PERSONAL_API_KEY=your_api_key
 ```
 
@@ -58,40 +61,45 @@ npm run dev
 
 5. Open [http://localhost:3000](http://localhost:3000) in your browser
 
-### Build for Production
+### Check Your Changes
+
+Runs the Prettier check, ESLint, and a production build:
 
 ```bash
-npm run build
-npm start
+npm run check
 ```
 
 ## Usage
 
-Navigate through sections with smooth scrolling:
+- **Home**: Introduction and the watch
+- **About**: Background and running stats
+- **Skills**: Languages, frameworks, and tools
+- **Projects**: Pinned GitHub repositories
+- **Contact**: Email, GitHub, and LinkedIn
 
-- **Hero**: Introduction with animated smartwatch component
-- **About**: Personal background with running statistics from Garmin
-- **Skills**: Programming languages, frameworks, and current learning
-- **Projects**: Featured projects with GitHub links and technology stacks
-- **Contact**: Direct links to email, GitHub, and LinkedIn
+In Career Stats, change pages with the buttons, scroll wheel, arrow keys, or by swiping. Press BACK or Esc to exit. Add `#stats` to the website's address to open it directly.
 
-Theme preference persists across sessions. Running stats refresh once a day from Garmin. If Garmin can't be reached, the page shows "Running stats unavailable" instead.
+GitHub data refreshes about once an hour and Garmin data once a day. If one of them can't be reached, the rest of the website still works.
 
 ## Project Structure
 
 ```
-├── app/
-│   ├── layout.tsx
-│   ├── page.tsx
-│   └── globals.css
-├── components/
+├── app/             # Page, layout, and theme colors
+├── components/      # One folder for each section of the page
+│   ├── home/
+│   │   ├── stats/   # Full-screen Career Stats
+│   │   └── watch/   # The watch and its screens
+│   ├── navbar/
 │   ├── about/
-│   ├── watch/
-│   ├── Navbar.tsx
-│   └── ThemeProvider.tsx
-├── services/
-│   └── garmin.ts
-└── public/
+│   ├── skills/
+│   ├── projects/
+│   ├── contact/
+│   └── footer/
+├── services/        # One file for each data source
+│   ├── garmin.ts
+│   ├── github.ts
+│   └── neetcode.ts
+└── public/          # Images
 ```
 
 ## Deployment
@@ -105,5 +113,5 @@ MIT License - See [LICENSE](LICENSE) for details
 ## Author
 
 Cohen Reiland  
-Computer Science Sophomore  
+Computer Science Senior  
 North Dakota State University
