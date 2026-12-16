@@ -2,6 +2,7 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
+import ConfirmScreen from "./ConfirmScreen";
 import ProfileScreen from "./ProfileScreen";
 import GraduationScreen from "./GraduationScreen";
 import StatsScreen from "./StatsScreen";
@@ -24,6 +25,9 @@ const labels = [
 ];
 
 const buttonStyle = "absolute h-[32px] w-[12px] rounded bg-(--watch-button)";
+// Makes the area you can press bigger than the button
+const pressStyle =
+  "cursor-pointer before:absolute before:-inset-3 max-lg:before:-inset-5";
 
 type WatchProps = {
   imageSrc: string;
@@ -33,6 +37,7 @@ type WatchProps = {
 export default function Watch({ imageSrc, runningStats }: WatchProps) {
   const [step, setStep] = useState(0);
   const [direction, setDirection] = useState(1);
+  const [confirming, setConfirming] = useState(false);
 
   const screens = [
     <ProfileScreen key="profile" imageSrc={imageSrc} />,
@@ -45,6 +50,8 @@ export default function Watch({ imageSrc, runningStats }: WatchProps) {
     ((step % screens.length) + screens.length) % screens.length;
 
   const changeScreen = (newDirection: number) => {
+    if (confirming) return;
+
     setDirection(newDirection);
     setStep((prev) => prev + newDirection);
   };
@@ -68,20 +75,28 @@ export default function Watch({ imageSrc, runningStats }: WatchProps) {
         onClick={() => changeScreen(-1)}
         type="button"
         aria-label="Previous screen"
-        className={`${buttonStyle} left-[27px] top-[214px] cursor-pointer before:absolute before:-inset-3 max-lg:before:-inset-5 active:translate-x-[2px]`}
+        className={`${buttonStyle} ${pressStyle} left-[27px] top-[214px] active:translate-x-[2px]`}
       />
       <button
         onClick={() => changeScreen(1)}
         type="button"
         aria-label="Next screen"
-        className={`${buttonStyle} left-[49px] top-[297px] -rotate-30 cursor-pointer before:absolute before:-inset-3 max-lg:before:-inset-5 active:translate-x-[2px] active:-translate-y-[1px]`}
+        className={`${buttonStyle} ${pressStyle} left-[49px] top-[297px] -rotate-30 active:translate-x-[2px] active:-translate-y-[1px]`}
       />
 
       {/* Right side buttons */}
-      <div
-        className={`${buttonStyle} left-[339px] top-[130px] -rotate-30 inset-ring-2 inset-ring-accent`}
+      <button
+        onClick={() => setConfirming(!confirming)}
+        type="button"
+        aria-label="Start"
+        className={`${buttonStyle} ${pressStyle} left-[339px] top-[130px] -rotate-30 inset-ring-2 inset-ring-accent active:-translate-x-[2px] active:translate-y-[1px]`}
       />
-      <div className={`${buttonStyle} left-[339px] top-[297px] rotate-30`} />
+      <button
+        onClick={() => setConfirming(false)}
+        type="button"
+        aria-label="Back"
+        className={`${buttonStyle} ${pressStyle} left-[339px] top-[297px] rotate-30 active:-translate-x-[2px] active:-translate-y-[1px]`}
+      />
 
       {/* Case */}
       <div className="absolute left-[35px] top-[65px] size-[330px] rounded-full border border-(--watch-case-border) bg-linear-135 from-(--watch-case-from) to-(--watch-case-to) shadow-[0_30px_60px_rgba(0,0,0,0.22)] dark:shadow-[0_30px_60px_rgba(0,0,0,0.55)]" />
@@ -131,6 +146,14 @@ export default function Watch({ imageSrc, runningStats }: WatchProps) {
             />
           ))}
         </div>
+        <AnimatePresence>
+          {confirming && (
+            <ConfirmScreen
+              onCancel={() => setConfirming(false)}
+              onStart={() => setConfirming(false)}
+            />
+          )}
+        </AnimatePresence>
       </div>
     </div>
   );
