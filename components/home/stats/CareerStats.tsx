@@ -194,9 +194,7 @@ export default function CareerStats({
         />
 
         {/* Right side buttons */}
-        <div
-          className={`${buttonStyle} left-[91.3%] top-[22.4%] -rotate-30 inset-ring-2 inset-ring-accent`}
-        />
+        <div className={`${buttonStyle} left-[91.3%] top-[22.4%] -rotate-30`} />
         <button
           onClick={() => setPhase("closing")}
           type="button"

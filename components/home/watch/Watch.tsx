@@ -24,6 +24,9 @@ const buttonStyle = "absolute h-[32px] w-[12px] rounded bg-(--watch-button)";
 // Makes the area you can press bigger than the button
 const pressStyle =
   "cursor-pointer before:absolute before:-inset-3 max-lg:before:-inset-5";
+// Blue outline and glow on start button
+const glowStyle =
+  "inset-ring-2 inset-ring-accent hover:inset-ring-transparent after:absolute after:inset-0 after:rounded after:opacity-0 after:shadow-[0_0_10px_2px_var(--accent)] after:transition-shadow after:duration-300 hover:after:shadow-none motion-safe:after:animate-glow";
 
 type WatchProps = {
   imageSrc: string;
@@ -117,7 +120,9 @@ export default function Watch({
           onClick={confirming ? openStats : () => setConfirming(true)}
           type="button"
           aria-label="Start"
-          className={`${buttonStyle} ${pressStyle} left-[339px] top-[130px] -rotate-30 inset-ring-2 inset-ring-accent active:-translate-x-[2px] active:translate-y-[1px]`}
+          className={`${buttonStyle} ${pressStyle} ${
+            confirming ? "" : glowStyle
+          } left-[339px] top-[130px] -rotate-30 transition-shadow duration-300 active:-translate-x-[2px] active:translate-y-[1px]`}
         />
         <button
           onClick={() => setConfirming(false)}
