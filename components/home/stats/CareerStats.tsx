@@ -1,5 +1,11 @@
 import { motion } from "framer-motion";
-import { useEffect, useEffectEvent, useRef, useState } from "react";
+import {
+  useEffect,
+  useEffectEvent,
+  useRef,
+  useState,
+  type TouchEvent,
+} from "react";
 import ScreenSlider, { useScreens } from "../watch/ScreenSlider";
 import StatPage, { type StatPageProps } from "./StatPage";
 
@@ -20,6 +26,7 @@ const lugStyle =
 
 const CASE_SIZE = 0.95;
 const SCROLL_WAIT = 700;
+const SWIPE_DISTANCE = 40;
 const ease = [0.65, 0, 0.35, 1] as const;
 
 // Get the starting position for the zoom animation based on the watch position.
@@ -96,6 +103,21 @@ export default function CareerStats({
     };
   }, []);
 
+  // Swiping up goes to the next page
+  const touchStart = useRef<number | null>(null);
+  const handleTouchStart = (event: TouchEvent) => {
+    // Two fingers means zooming
+    touchStart.current =
+      event.touches.length === 1 ? event.touches[0].clientY : null;
+  };
+  const handleTouchEnd = (event: TouchEvent) => {
+    if (touchStart.current === null || phase === "closing") return;
+
+    const moved = touchStart.current - event.changedTouches[0].clientY;
+    if (Math.abs(moved) > SWIPE_DISTANCE) changeScreen(moved > 0 ? 1 : -1);
+    touchStart.current = null;
+  };
+
   const closing = phase === "closing";
   const transition = { duration: closing ? 0.7 : 0.9, ease };
   const fade = {
@@ -113,9 +135,11 @@ export default function CareerStats({
         event.preventDefault();
         setPhase("closing");
       }}
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
       data-phase={phase}
       aria-label="Career Stats"
-      className="h-dvh max-h-none w-screen max-w-none place-items-center overflow-hidden bg-transparent text-foreground backdrop:bg-transparent open:grid"
+      className="h-dvh touch-pinch-zoom max-h-none w-screen max-w-none place-items-center overflow-hidden bg-transparent text-foreground backdrop:bg-transparent open:grid"
     >
       {/* Background that covers the page */}
       <motion.div
