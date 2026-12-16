@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence } from "framer-motion";
-import { useRef, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 import ConfirmScreen from "./ConfirmScreen";
 import ProfileScreen from "./ProfileScreen";
 import GraduationScreen from "./GraduationScreen";
@@ -55,6 +55,29 @@ export default function Watch({
     setConfirming(false);
     setStatsFrom(caseRef.current?.getBoundingClientRect() ?? null);
   };
+
+  const closeStats = () => {
+    setStatsFrom(null);
+
+    // Remove #stats so refreshing doesn't open it again
+    if (window.location.hash === "#stats") {
+      window.history.replaceState(null, "", window.location.pathname);
+    }
+  };
+
+  // Links that end in #stats open the stats right away
+  const openFromLink = useEffectEvent(() => {
+    if (window.location.hash === "#stats") openStats();
+  });
+
+  useEffect(() => {
+    const handleHashChange = () => openFromLink();
+
+    handleHashChange();
+    window.addEventListener("hashchange", handleHashChange);
+
+    return () => window.removeEventListener("hashchange", handleHashChange);
+  }, []);
 
   return (
     <>
@@ -157,7 +180,7 @@ export default function Watch({
         <CareerStats
           pages={statPages}
           smallCase={statsFrom}
-          onClose={() => setStatsFrom(null)}
+          onClose={closeStats}
         />
       )}
     </>
