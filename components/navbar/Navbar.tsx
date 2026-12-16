@@ -1,6 +1,14 @@
 "use client";
 
-import { House, UserRound, CodeXml, FolderGit2, Mail } from "lucide-react";
+import {
+  House,
+  UserRound,
+  CodeXml,
+  FolderGit2,
+  Mail,
+  Menu,
+  X,
+} from "lucide-react";
 import { useState, useEffect } from "react";
 import ThemeButton from "./ThemeButton";
 
@@ -13,18 +21,8 @@ const navItems = [
 ];
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("home");
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
 
   useEffect(() => {
     const sections = document.querySelectorAll("section[id]");
@@ -48,6 +46,8 @@ export default function Navbar() {
 
     return () => observer.disconnect();
   }, []);
+
+  const MenuIcon = mobileMenuOpen ? X : Menu;
 
   return (
     <>
@@ -84,42 +84,17 @@ export default function Navbar() {
       </aside>
 
       {/* Mobile Section */}
-      <div
-        className={`md:hidden fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
-          scrolled
-            ? "bg-stone-100/90 dark:bg-zinc-900/90 backdrop-blur-md shadow-lg"
-            : "bg-stone-100/50 dark:bg-zinc-900/50 backdrop-blur-sm"
-        }`}
-      >
-        <div className="flex items-center justify-between px-6 py-4">
-          <div className="flex items-center gap-4">
-            {/* Hambergur Menu */}
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 text-gray-900 dark:text-white"
-              aria-label="Toggle menu"
-            >
-              <div className="w-6 h-5 flex flex-col justify-between">
-                <span
-                  className={`block h-0.5 w-full bg-current transform transition-transform ${
-                    mobileMenuOpen ? "rotate-45 translate-y-2" : ""
-                  }`}
-                ></span>
-                <span
-                  className={`block h-0.5 w-full bg-current transition-opacity ${
-                    mobileMenuOpen ? "opacity-0" : ""
-                  }`}
-                ></span>
-                <span
-                  className={`block h-0.5 w-full bg-current transform transition-transform ${
-                    mobileMenuOpen ? "-rotate-45 -translate-y-2" : ""
-                  }`}
-                ></span>
-              </div>
-            </button>
-            <ThemeButton />
-          </div>
-        </div>
+      <div className="md:hidden fixed top-0 left-0 z-50 flex h-16 w-full items-center gap-2 border-b border-border bg-background/90 px-4 backdrop-blur-md transition-colors">
+        <button
+          type="button"
+          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          aria-label="Toggle menu"
+          aria-expanded={mobileMenuOpen}
+          className="flex size-11 cursor-pointer items-center justify-center text-foreground"
+        >
+          <MenuIcon size={24} strokeWidth={1.5} />
+        </button>
+        <ThemeButton />
       </div>
 
       {/* Mobile Menu Overlay */}
@@ -131,29 +106,33 @@ export default function Navbar() {
       )}
 
       {/* Mobile Menu */}
-      <div
-        className={`md:hidden fixed top-0 right-0 h-full w-64 bg-stone-100 dark:bg-zinc-900 shadow-2xl z-50 transform transition-transform duration-300 ${
-          mobileMenuOpen ? "translate-x-0" : "translate-x-full"
+      <nav
+        aria-label="Mobile sections"
+        className={`md:hidden fixed top-0 right-0 z-50 flex h-full w-64 flex-col gap-2 border-l border-border bg-surface px-6 pt-22 transition-all duration-300 ${
+          mobileMenuOpen ? "translate-x-0" : "invisible translate-x-full"
         }`}
       >
-        <div className="p-6 flex flex-col gap-6 mt-16">
-          {navItems.map(({ id, label, icon: Icon }) => (
+        {navItems.map(({ id, label, icon: Icon }) => {
+          const active = activeSection === id;
+
+          return (
             <a
               key={id}
               href={`#${id}`}
               onClick={() => setMobileMenuOpen(false)}
-              className={`flex items-center gap-4 py-3 px-4 rounded-lg transition-colors ${
-                activeSection === id
-                  ? "bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300"
-                  : "text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800"
+              aria-current={active ? "true" : undefined}
+              className={`flex h-12 items-center gap-4 rounded-xl px-4 font-medium transition-colors ${
+                active
+                  ? "bg-accent/10 text-accent"
+                  : "text-muted hover:text-foreground"
               }`}
             >
-              <Icon size={22} />
-              <span className="text-lg font-medium">{label}</span>
+              <Icon size={20} strokeWidth={1.5} />
+              {label}
             </a>
-          ))}
-        </div>
-      </div>
+          );
+        })}
+      </nav>
     </>
   );
 }
