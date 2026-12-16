@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 import ScreenSlider, { useScreens } from "../watch/ScreenSlider";
 import StatPage, { type StatPageProps } from "./StatPage";
 
@@ -19,6 +19,7 @@ const lugStyle =
   "absolute left-[31.7%] h-screen w-[36.6%] border border-(--watch-case-border) bg-(--watch-lug)";
 
 const CASE_SIZE = 0.95;
+const SCROLL_WAIT = 700;
 const ease = [0.65, 0, 0.35, 1] as const;
 
 // Get the starting position for the zoom animation based on the watch position.
@@ -57,6 +58,44 @@ export default function CareerStats({
     if (!dialogRef.current?.open) dialogRef.current?.showModal();
   }, []);
 
+  // Prevent the watch from scrolling during the animation
+  const lastScroll = useRef(0);
+  const scrollPages = useEffectEvent((newDirection: number) => {
+    const now = Date.now();
+    if (phase === "closing" || now - lastScroll.current < SCROLL_WAIT) return;
+
+    lastScroll.current = now;
+    changeScreen(newDirection);
+  });
+
+  // Add scroll wheel and arrow keys to change the page
+  useEffect(() => {
+    const handleWheel = (event: WheelEvent) => {
+      if (event.ctrlKey) return;
+
+      event.preventDefault();
+      if (Math.abs(event.deltaY) > 8) scrollPages(event.deltaY > 0 ? 1 : -1);
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (!["ArrowDown", "ArrowUp", "Escape"].includes(event.key)) return;
+
+      // Prevent closing the page until the zoom animation is done
+      event.preventDefault();
+      if (event.key === "Escape") setPhase("closing");
+      else scrollPages(event.key === "ArrowDown" ? 1 : -1);
+    };
+
+    // Prevents scrolling on the background page
+    window.addEventListener("wheel", handleWheel, { passive: false });
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      window.removeEventListener("wheel", handleWheel);
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
+
   const closing = phase === "closing";
   const transition = { duration: closing ? 0.7 : 0.9, ease };
   const fade = {
@@ -70,7 +109,7 @@ export default function CareerStats({
       ref={dialogRef}
       onClose={onClose}
       onCancel={(event) => {
-        // Zoom out on Esc before closing
+        // Also zoom out for other ways to close
         event.preventDefault();
         setPhase("closing");
       }}
@@ -84,7 +123,7 @@ export default function CareerStats({
         className="absolute inset-0 bg-background dark:bg-[#050607]"
       >
         <p className="absolute bottom-7 left-8 hidden font-mono text-xs tracking-wider text-muted lg:block">
-          UP / DOWN to browse - BACK or Esc to exit
+          UP / DOWN or scroll - BACK or Esc to exit
         </p>
       </motion.div>
 
