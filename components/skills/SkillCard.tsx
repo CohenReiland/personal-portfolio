@@ -1,13 +1,4 @@
-"use client";
-
-import { LucideIcon } from "lucide-react";
-
-export type Skill = {
-  name: string;
-  icon: LucideIcon;
-  years: number;
-  yearLabel?: string;
-};
+import { monthsSince, type Skill } from "./skills";
 
 type SkillCardProps = {
   title: string;
@@ -48,9 +39,10 @@ function SkillRow({
   skill: Skill;
   accentColor: string;
 }) {
-  const Icon = skill.icon;
+  const years = Math.floor(monthsSince(skill.start) / 12);
   const label =
-    skill.yearLabel ?? (skill.years === 1 ? "1 year" : `${skill.years} years`);
+    years < 1 ? "< 1 year" : years === 1 ? "1 year" : `${years} years`;
+
   return (
     <div className="group relative flex items-center gap-3 px-3 py-2 rounded-lg cursor-default overflow-hidden">
       <div
@@ -59,12 +51,6 @@ function SkillRow({
           translate-x-[-100%] group-hover:translate-x-0 group-hover:opacity-10
           transition-all duration-500 ease-out
         `}
-      />
-
-      {/* Icon */}
-      <Icon
-        size={18}
-        className="relative z-10 text-gray-500 dark:text-gray-400 group-hover:text-gray-700 dark:group-hover:text-gray-200 transition-colors duration-300 shrink-0"
       />
 
       {/* Skill name */}
