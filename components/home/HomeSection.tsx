@@ -1,12 +1,17 @@
 import { MapPin } from "lucide-react";
 import Watch from "./watch/Watch";
+import type { StatPageProps } from "./stats/StatPage";
 import type { RunningStats } from "@/services/garmin";
 
 type HomeSectionProps = {
   runningStats: RunningStats | null;
+  statPages: StatPageProps[];
 };
 
-export default function HomeSection({ runningStats }: HomeSectionProps) {
+export default function HomeSection({
+  runningStats,
+  statPages,
+}: HomeSectionProps) {
   return (
     <section
       id="home"
@@ -14,7 +19,11 @@ export default function HomeSection({ runningStats }: HomeSectionProps) {
     >
       <div className="mx-auto flex w-full max-w-300 flex-col items-center justify-center gap-12 px-6 py-12 md:flex-row md:px-12 md:py-24 xl:gap-18 xl:px-16">
         <div className="shrink-0">
-          <Watch imageSrc="/profile.jpg" runningStats={runningStats} />
+          <Watch
+            imageSrc="/profile.jpg"
+            runningStats={runningStats}
+            statPages={statPages}
+          />
         </div>
 
         <div className="flex max-w-155 flex-1 flex-col gap-6 text-center md:text-left">
