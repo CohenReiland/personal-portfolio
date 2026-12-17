@@ -2,6 +2,7 @@
 
 import { AnimatePresence } from "framer-motion";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
+import { useTheme } from "@/components/ThemeProvider";
 import ConfirmScreen from "./ConfirmScreen";
 import ProfileScreen from "./ProfileScreen";
 import GraduationScreen from "./GraduationScreen";
@@ -40,6 +41,7 @@ export default function Watch({
   statPages,
 }: WatchProps) {
   const [confirming, setConfirming] = useState(false);
+  const { toggleTheme } = useTheme();
   const caseRef = useRef<HTMLDivElement>(null);
   // Where the case was when the stats opened
   const [statsFrom, setStatsFrom] = useState<DOMRect | null>(null);
@@ -101,7 +103,12 @@ export default function Watch({
         <div className="absolute left-[112px] top-[360px] h-[56px] w-[176px] rounded-t-lg rounded-b-2xl border border-(--watch-case-border) bg-(--watch-lug)" />
 
         {/* Left side buttons */}
-        <div className={`${buttonStyle} left-[49px] top-[130px] rotate-30`} />
+        <button
+          onClick={toggleTheme}
+          type="button"
+          aria-label="Switch theme"
+          className={`${buttonStyle} ${pressStyle} left-[49px] top-[130px] rotate-30 active:translate-x-[2px] active:translate-y-[1px]`}
+        />
         <button
           onClick={() => !confirming && changeScreen(-1)}
           type="button"

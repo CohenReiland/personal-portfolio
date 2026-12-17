@@ -6,6 +6,7 @@ import {
   useState,
   type TouchEvent,
 } from "react";
+import { useTheme } from "@/components/ThemeProvider";
 import ConfirmScreen from "../watch/ConfirmScreen";
 import ScreenSlider, { useScreens } from "../watch/ScreenSlider";
 import StatPage, { type StatPageProps } from "./StatPage";
@@ -55,6 +56,7 @@ export default function CareerStats({
   smallCase,
   onClose,
 }: CareerStatsProps) {
+  const { toggleTheme } = useTheme();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [zoomStart] = useState(() => getZoomStart(smallCase));
   const [phase, setPhase] = useState<"opening" | "open" | "closing">("opening");
@@ -179,7 +181,12 @@ export default function CareerStats({
         </motion.div>
 
         {/* Left side buttons */}
-        <div className={`${buttonStyle} left-[6.7%] top-[22.4%] rotate-30`} />
+        <button
+          onClick={toggleTheme}
+          type="button"
+          aria-label="Switch theme"
+          className={`${buttonStyle} ${pressStyle} left-[6.7%] top-[22.4%] rotate-30 active:translate-x-[2px] active:translate-y-[1px]`}
+        />
         <button
           onClick={() => changeScreen(-1)}
           type="button"
