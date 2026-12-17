@@ -29,6 +29,10 @@ const pressStyle =
 const glowStyle =
   "inset-ring-2 inset-ring-accent hover:inset-ring-transparent after:absolute after:inset-0 after:rounded after:opacity-0 after:shadow-[0_0_10px_2px_var(--accent)] after:transition-shadow after:duration-300 hover:after:shadow-none motion-safe:after:animate-glow";
 
+// Hides this watch behind the full-screen one, then fades it back in as that closes
+const hiddenStyle =
+  "opacity-0 transition-opacity duration-200 has-[+dialog[data-phase=closing]]:opacity-100 has-[+dialog[data-phase=closing]]:delay-450";
+
 type WatchProps = {
   imageSrc: string;
   runningStats: RunningStats | null;
@@ -88,7 +92,7 @@ export default function Watch({
     <>
       <div
         className={`relative h-[460px] w-[400px] shrink-0 max-lg:[zoom:0.75] ${
-          statsFrom ? "opacity-0 transition-opacity duration-200" : ""
+          statsFrom ? hiddenStyle : ""
         }`}
       >
         {/* Straps */}

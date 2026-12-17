@@ -167,8 +167,13 @@ export default function CareerStats({
       {/* Positions are percents so the watch fits any screen */}
       <motion.div
         initial={watchStart}
-        animate={closing ? watchStart : fullScreen}
-        transition={transition}
+        animate={closing ? { ...watchStart, opacity: 0 } : fullScreen}
+        // Once it's back in place, fade into the small watch
+        transition={
+          closing && !reduceMotion
+            ? { ...transition, opacity: { delay: 0.65, duration: 0.25 } }
+            : transition
+        }
         onAnimationComplete={() =>
           closing ? dialogRef.current?.close() : setPhase("open")
         }
@@ -225,27 +230,35 @@ export default function CareerStats({
 
         {/* Screen */}
         <div className="absolute inset-[6%] overflow-hidden rounded-full bg-(--watch-screen)">
-          <ScreenSlider step={step} direction={direction}>
-            <StatPage {...pages[screenIndex]} />
-          </ScreenSlider>
-          {/* Glass highlight */}
-          <div className="pointer-events-none absolute inset-0 bg-linear-135 from-white/35 to-transparent to-40% dark:from-white/6" />
-          {/* Page indicator */}
-          <div
-            aria-hidden="true"
-            className="absolute left-[3.8%] top-1/2 flex -translate-y-1/2 flex-col gap-[0.9cqw]"
+          {/* Clears the screen before the small watch's photo shows */}
+          <motion.div
+            animate={{ opacity: closing ? 0 : 1 }}
+            initial={false}
+            transition={{ delay: 0.3, duration: 0.3 }}
+            className="absolute inset-0"
           >
-            {pages.map((page, index) => (
-              <div
-                key={page.title}
-                className={`w-[0.8cqw] min-w-1 rounded-full bg-foreground transition-all duration-300 ${
-                  index === screenIndex
-                    ? "h-[2.5cqw] min-h-3"
-                    : "h-[0.8cqw] min-h-1 opacity-40"
-                }`}
-              />
-            ))}
-          </div>
+            <ScreenSlider step={step} direction={direction}>
+              <StatPage {...pages[screenIndex]} />
+            </ScreenSlider>
+            {/* Glass highlight */}
+            <div className="pointer-events-none absolute inset-0 bg-linear-135 from-white/35 to-transparent to-40% dark:from-white/6" />
+            {/* Page indicator */}
+            <div
+              aria-hidden="true"
+              className="absolute left-[3.8%] top-1/2 flex -translate-y-1/2 flex-col gap-[0.9cqw]"
+            >
+              {pages.map((page, index) => (
+                <div
+                  key={page.title}
+                  className={`w-[0.8cqw] min-w-1 rounded-full bg-foreground transition-all duration-300 ${
+                    index === screenIndex
+                      ? "h-[2.5cqw] min-h-3"
+                      : "h-[0.8cqw] min-h-1 opacity-40"
+                  }`}
+                />
+              ))}
+            </div>
+          </motion.div>
           {/* Starts as the confirm screen, then fades into the first page */}
           {phase === "opening" && !reduceMotion && (
             <div
