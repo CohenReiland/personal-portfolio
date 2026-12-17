@@ -9,11 +9,16 @@ export default function EmailButton() {
   const [copied, setCopied] = useState(false);
 
   // Opens the visitor's email app and also copies the address
-  const handleClick = () => {
+  const handleClick = async () => {
     window.location.href = `mailto:${EMAIL}`;
-    navigator.clipboard.writeText(EMAIL);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Some browsers block copying, but the email app still opens
+    }
   };
 
   const Icon = copied ? Check : Mail;
@@ -22,10 +27,10 @@ export default function EmailButton() {
     <button
       type="button"
       onClick={handleClick}
-      className="flex h-12 cursor-pointer items-center justify-center gap-2.5 rounded-xl bg-accent px-5.5 text-[15px] font-semibold text-background transition-opacity hover:opacity-90"
+      className="flex h-12 min-w-32 cursor-pointer items-center justify-center gap-2.5 rounded-xl bg-accent px-5.5 text-[15px] font-semibold text-background transition-opacity hover:opacity-90"
     >
       <Icon size={18} aria-hidden="true" />
-      {copied ? "Email copied" : "Email"}
+      <span aria-live="polite">{copied ? "Copied" : "Email"}</span>
     </button>
   );
 }

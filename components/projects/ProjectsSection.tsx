@@ -21,12 +21,17 @@ export default function ProjectsSection({ repos }: { repos: PinnedRepo[] }) {
           </a>
         </div>
 
-        {repos.length > 0 && (
+        {repos.length > 0 ? (
           <div className="grid gap-6 lg:grid-cols-2">
             {repos.map((repo) => (
               <ProjectCard key={repo.name} repo={repo} />
             ))}
           </div>
+        ) : (
+          <p className="text-[17px] text-body">
+            Projects can&apos;t load right now, but they&apos;re all on my
+            GitHub.
+          </p>
         )}
       </div>
     </section>

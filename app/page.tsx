@@ -31,13 +31,15 @@ export default async function Home() {
   const statPages = getStatPages(gitHubStats, neetCodeStats, runningStats);
 
   return (
-    <div className="min-h-screen bg-background transition-colors pt-16 md:pt-0 md:pl-19">
+    <div className="min-h-screen bg-background pt-16 md:pt-0 md:pl-19">
       <Navbar />
-      <HomeSection runningStats={runningStats} statPages={statPages} />
-      <AboutSection runningStats={runningStats} />
-      <SkillsSection />
-      <ProjectsSection repos={pinnedRepos ?? []} />
-      <ContactSection />
+      <main>
+        <HomeSection runningStats={runningStats} statPages={statPages} />
+        <AboutSection runningStats={runningStats} />
+        <SkillsSection />
+        <ProjectsSection repos={pinnedRepos ?? []} />
+        <ContactSection />
+      </main>
       <Footer />
     </div>
   );
