@@ -47,6 +47,23 @@ export default function Navbar() {
     return () => observer.disconnect();
   }, []);
 
+  // Links land with a section in the middle of the page when it fits
+  useEffect(() => {
+    const centerSections = () => {
+      document
+        .querySelectorAll<HTMLElement>("section[id]")
+        .forEach((section) => {
+          const extraSpace = window.innerHeight - section.offsetHeight;
+          section.style.scrollMarginTop = `${Math.max(0, extraSpace / 2)}px`;
+        });
+    };
+
+    centerSections();
+    window.addEventListener("resize", centerSections);
+
+    return () => window.removeEventListener("resize", centerSections);
+  }, []);
+
   const MenuIcon = mobileMenuOpen ? X : Menu;
 
   return (
