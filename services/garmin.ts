@@ -9,7 +9,7 @@ export type GarminRun = {
   startTimeLocal: string;
   distance: number;
   duration: number;
-  movingDuration: number;
+  movingDuration?: number;
   // Fastest time in seconds for each distance, missing if the run was shorter
   fastestSplit_5000?: number;
   fastestSplit_10000?: number;
@@ -113,7 +113,7 @@ function addUpRuns(runs: GarminRun[]): RunTotals {
 
   for (const run of runs) {
     meters += run.distance;
-    seconds += run.movingDuration;
+    seconds += run.movingDuration ?? run.duration;
   }
 
   return { runs: runs.length, miles: meters / METERS_PER_MILE, seconds };
@@ -167,6 +167,6 @@ export const getRunningStats = unstable_cache(
       records: getRecords(runs),
     };
   },
-  ["running-stats"],
+  ["garmin-running-stats"],
   { revalidate: ONE_DAY },
 );
