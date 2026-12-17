@@ -82,7 +82,7 @@ function contributionsPage(stats: GitHubStats | null): StatPageProps {
   return {
     title: "Contributions",
     value: stats.contributions.toLocaleString("en-US"),
-    unit: "Contributions this year",
+    unit: "This year",
     fields: [
       { label: "Longest streak", value: `${stats.longestStreak} days` },
       { label: "Active days", value: stats.activeDays.toString() },

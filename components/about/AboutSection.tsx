@@ -15,12 +15,12 @@ export default function AboutSection({ runningStats }: AboutSectionProps) {
           </h2>
           <p>
             I&apos;m a Computer Science senior at North Dakota State University,
-            minoring in artificial intelligence. I strive to be a backend
-            developer and have made strides as a software engineering intern
-            with NDDOT.
+            minoring in artificial intelligence. I want to be a backend
+            developer, and I&apos;ve been working toward that as a software
+            engineering intern with NDDOT.
           </p>
           <p>
-            Outside of code I&apos;m a runner. I finished my first marathon in
+            Outside of code, I&apos;m a runner. I finished my first marathon in
             2026, and the numbers here update daily from my Garmin.
           </p>
         </div>

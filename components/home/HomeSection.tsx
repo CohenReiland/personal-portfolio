@@ -34,9 +34,9 @@ export default function HomeSection({
             Computer Science Senior @ NDSU · Software Engineer
           </p>
           <p className="max-w-135 text-[17px] leading-relaxed text-body">
-            Computer Science student interested in building software that
-            provides business value. Focusing on full-stack web development, AI,
-            and LLMs.
+            I build software that provides business value, with a focus on{" "}
+            <span className="whitespace-nowrap">full-stack</span> web
+            development, AI, and LLMs.
           </p>
           <p className="flex items-center justify-center gap-2 pt-2 font-mono text-[13px] text-muted md:justify-start">
             <MapPin size={15} strokeWidth={1.5} aria-hidden="true" />

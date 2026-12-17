@@ -12,9 +12,8 @@ export default function ContactSection() {
           Contact Me
         </h2>
         <p className="max-w-150 text-[17px] leading-[1.7] text-balance text-body">
-          I&apos;m always excited to learn, grow, and contribute. Whether you
-          want to talk about a project, collaborate on something new, or just
-          connect, feel free to reach out.
+          Whether you want to talk about a project, collaborate on something
+          new, or just connect, feel free to reach out.
         </p>
 
         <div className="flex w-full flex-col gap-3 pt-4 sm:flex-row sm:justify-center">

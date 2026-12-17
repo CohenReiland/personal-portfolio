@@ -4,7 +4,7 @@ export default function ProfileScreen({ imageSrc }: { imageSrc: string }) {
   return (
     <Image
       src={imageSrc}
-      alt="Profile Photo"
+      alt="Cohen Reiland"
       width={262}
       height={262}
       preload

@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Cohen Reiland | Portfolio",
   description:
-    "Cohen Reiland's personal portfolio website built with Next.js and Tailwind CSS.",
+    "Cohen Reiland is a Computer Science senior at NDSU and a software engineer. See projects, skills, and running stats.",
 };
 
 export default function RootLayout({
