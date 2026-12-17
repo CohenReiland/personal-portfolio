@@ -64,12 +64,23 @@ export default function Navbar() {
     return () => window.removeEventListener("resize", centerSections);
   }, []);
 
+  // Esc closes the mobile menu
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMobileMenuOpen(false);
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
+
   const MenuIcon = mobileMenuOpen ? X : Menu;
 
   return (
     <>
       {/* Desktop Section */}
-      <aside className="hidden md:flex fixed left-0 top-0 z-50 h-full w-19 flex-col items-center border-r border-border bg-background py-6 transition-colors">
+      <aside className="hidden md:flex fixed left-0 top-0 z-50 h-full w-19 flex-col items-center border-r border-border bg-background py-6">
         <nav aria-label="Sections" className="my-auto flex flex-col gap-1.5">
           {navItems.map(({ id, label, icon: Icon }) => {
             const active = activeSection === id;
@@ -101,13 +112,13 @@ export default function Navbar() {
       </aside>
 
       {/* Mobile Section */}
-      <div className="md:hidden fixed top-0 left-0 z-50 flex h-16 w-full items-center gap-2 border-b border-border bg-background/90 px-4 backdrop-blur-md transition-colors">
+      <div className="md:hidden fixed top-0 left-0 z-50 flex h-16 w-full items-center gap-2 border-b border-border bg-background/90 px-4 backdrop-blur-md">
         <button
           type="button"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           aria-label="Toggle menu"
           aria-expanded={mobileMenuOpen}
-          className="flex size-11 cursor-pointer items-center justify-center text-foreground"
+          className="flex size-11 cursor-pointer items-center justify-center rounded-xl text-foreground"
         >
           <MenuIcon size={24} strokeWidth={1.5} />
         </button>
@@ -115,12 +126,12 @@ export default function Navbar() {
       </div>
 
       {/* Mobile Menu Overlay */}
-      {mobileMenuOpen && (
-        <div
-          className="md:hidden fixed inset-0 bg-black/50 z-40"
-          onClick={() => setMobileMenuOpen(false)}
-        />
-      )}
+      <div
+        className={`md:hidden fixed inset-0 bg-black/50 z-40 transition-opacity duration-300 ${
+          mobileMenuOpen ? "" : "pointer-events-none opacity-0"
+        }`}
+        onClick={() => setMobileMenuOpen(false)}
+      />
 
       {/* Mobile Menu */}
       <nav

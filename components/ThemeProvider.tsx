@@ -29,7 +29,16 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     const newTheme = theme === "light" ? "dark" : "light";
     setTheme(newTheme);
     localStorage.setItem("theme", newTheme);
-    document.documentElement.classList.toggle("dark");
+
+    const changeColors = () =>
+      document.documentElement.classList.toggle("dark", newTheme === "dark");
+
+    // Fades the whole page at once in browsers that support it
+    if (document.startViewTransition) {
+      document.startViewTransition(changeColors);
+    } else {
+      changeColors();
+    }
   };
 
   return (
