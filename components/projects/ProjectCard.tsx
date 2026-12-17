@@ -9,7 +9,7 @@ export default function ProjectCard({ repo }: { repo: PinnedRepo }) {
   });
 
   return (
-    <article className="flex min-w-0 flex-col gap-4.5 rounded-[18px] border border-border bg-surface p-5 sm:p-7">
+    <article className="row-span-5 grid min-w-0 grid-cols-1 grid-rows-subgrid gap-4.5 rounded-[18px] border border-border bg-surface p-5 sm:p-7">
       <div className="flex items-center gap-3">
         <span className="flex size-9 shrink-0 items-center justify-center rounded-full border border-border text-body">
           <Github size={16} strokeWidth={1.5} aria-hidden="true" />
@@ -47,7 +47,7 @@ export default function ProjectCard({ repo }: { repo: PinnedRepo }) {
         </div>
       </div>
 
-      <ul className="flex flex-wrap gap-2">
+      <ul className="flex flex-wrap content-start gap-2">
         {repo.topics.map((topic) => (
           <li
             key={topic}
@@ -63,7 +63,7 @@ export default function ProjectCard({ repo }: { repo: PinnedRepo }) {
         target="_blank"
         rel="noopener noreferrer"
         aria-label={`View the ${repo.title} repository`}
-        className="mt-auto flex min-h-11 items-center gap-1.5 self-start text-sm font-medium text-accent hover:underline"
+        className="flex min-h-11 items-center gap-1.5 justify-self-start text-sm font-medium text-accent hover:underline"
       >
         View repository
         <ArrowUpRight size={15} aria-hidden="true" />
