@@ -1,4 +1,4 @@
-import { Github, Linkedin } from "lucide-react";
+import { Download, Github, Linkedin } from "lucide-react";
 import EmailButton from "./EmailButton";
 
 const linkStyle =
@@ -35,6 +35,14 @@ export default function ContactSection() {
           >
             <Linkedin size={18} strokeWidth={1.5} aria-hidden="true" />
             LinkedIn
+          </a>
+          <a
+            href="/resume.pdf"
+            download="Cohen-Reiland-Resume.pdf"
+            className={linkStyle}
+          >
+            <Download size={18} strokeWidth={1.5} aria-hidden="true" />
+            Resume
           </a>
         </div>
       </div>
