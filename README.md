@@ -75,7 +75,7 @@ npm run check
 - **About**: Background and running stats
 - **Skills**: Languages, frameworks, and tools
 - **Projects**: Pinned GitHub repositories
-- **Contact**: Email, GitHub, and LinkedIn
+- **Contact**: Email, GitHub, LinkedIn, and a resume download
 
 In Career Stats, change pages with the buttons, scroll wheel, arrow keys, or by swiping. Press BACK or Esc to exit. Add `#stats` to the website's address to open it directly.
 
